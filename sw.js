@@ -1,5 +1,5 @@
 /* 주보 만들기 – 인터넷 없이 열리게 파일을 보관하고, 새 버전이 올라오면 바꿔요 */
-var V = "6c4d097ea17e", CACHE = "jubo-" + V;
+var V = "0e3f834c3acc", CACHE = "jubo-" + V;
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
