@@ -2310,7 +2310,16 @@ window.DESIGN_VERSION = 5;
   function writeHandle(h, value) { return h.createWritable().then(function (w) { return w.write(value).then(function () { return w.close(); }); }); }
   function saveFile(forceAs) {
     var value = serialize(), title = titleIn.value.trim(), name = safeName(title) + ".md";
-    function finish(h, nm) { fileHandle = h; fileName = nm; diskContent = value; if (forceAs || !title) setTitle(stem(nm)); modified = false; clearRecovery(); status("저장 완료 · " + nm); return true; }
+    function finish(h, nm) {
+      fileHandle = h; fileName = nm; diskContent = value; if (forceAs || !title) setTitle(stem(nm)); modified = false; clearRecovery(); status("저장 완료 · " + nm);
+      var pdfName = stem(nm) + ".pdf", dir = window.MannaNotesDir && h && h.name === nm && !forceAs ? window.MannaNotesDir : null;
+      makePdf().then(function (pdf) {
+        if (dir) return dir.getFileHandle(pdfName, { create: true }).then(function (ph) { return writeHandle(ph, pdf); }).then(function () { return "‘" + dir.name + "’ 폴더"; });
+        return window.JuboSaveBlob ? window.JuboSaveBlob(pdf, pdfName) : null;
+      }).then(function (where) { status("저장 완료 · " + nm + " · " + pdfName); A().flash("원고를 저장했어요: " + nm + (where ? " · PDF는 " + where + "에 " + pdfName : "")); })
+        .catch(function () { A().flash("원고(" + nm + ")는 저장했어요. PDF는 만들지 못했어요."); });
+      return true;
+    }
     function saveAs() {
       if (!window.showSaveFilePicker) { var a = el("a", { href: URL.createObjectURL(new Blob([value], { type: "text/markdown" })), download: name }); document.body.appendChild(a); a.click(); a.remove(); return Promise.resolve(finish(null, name)); }
       var o = { suggestedName: name, types: [{ description: "옵시디언 원고", accept: { "text/markdown": [".md"] } }] }; if (window.MannaNotesDir) o.startIn = window.MannaNotesDir;
@@ -2378,22 +2387,43 @@ window.DESIGN_VERSION = 5;
     draw(); document.body.appendChild(box);
   }
 
-  /* 원고 PDF (인쇄 창에서 ‘PDF로 저장’): 기본 글자 10pt, 행간 160%. 원고에서 키운 글자는 같은 비율로 줄여요 */
+  /* 원고 PDF: 기본 글자 10pt, 행간 160% (원고에서 키운 글자는 같은 비율로 줄여요). 인쇄 창 없이 파일로 저장해요 */
   function printHTML() {
     var body = serialize().replace(MARKER, "").replace(/font-size:([\d.]+)pt/g, function (m, n) { return "font-size:" + g(+n * 10 / 16) + "pt"; });
     var t = titleIn.value.trim();
-    return '<div class="sermon-print">' + (t ? "<h1>" + escH(t) + "</h1>" : "") + body + "</div>";
+    return (t ? "<h1>" + escH(t) + "</h1>" : "") + body;
   }
+  var PW = 210, PH = 297, MX = 16, MY = 18;
+  function pdfPages() {
+    var box = document.createElement("div"); box.className = "sermon-print"; box.style.cssText = "position:absolute;left:-10000px;top:0;width:" + (PW - 2 * MX) + "mm;visibility:hidden";
+    box.innerHTML = printHTML(); document.body.appendChild(box);
+    var limit = (PH - 2 * MY) * 96 / 25.4, pages = [[]], used = 0;
+    Array.prototype.forEach.call(box.children, function (c) {
+      var h = c.offsetHeight + (parseFloat(getComputedStyle(c).marginBottom) || 0);
+      if (pages[pages.length - 1].length && used + h > limit) { pages.push([]); used = 0; }
+      pages[pages.length - 1].push(c); used += h;
+    });
+    var ser = new XMLSerializer();   // SVG 안에 넣으려면 XHTML(예: <br/>)이어야 해요
+    var out = pages.map(function (p) {
+      var pg = document.createElement("div"); pg.className = "sermon-print";
+      pg.setAttribute("style", "box-sizing:border-box;width:" + PW + "mm;height:" + PH + "mm;padding:" + MY + "mm " + MX + "mm;overflow:hidden;background:#fff");
+      p.forEach(function (c) { pg.appendChild(c.cloneNode(true)); });
+      return ser.serializeToString(pg);
+    });
+    box.remove();
+    return out;
+  }
+  function makePdf() { if (!window.JuboHtmlToPdf) return Promise.reject(new Error("PDF")); return window.JuboHtmlToPdf(pdfPages(), PW, PH, 200); }
   function preparePrint() {
     var root = document.getElementById("print-root"), ps = document.getElementById("page-size"); if (!root) return false;
-    root.innerHTML = printHTML(); if (ps) ps.textContent = "@page { size: A4 portrait; margin: 18mm 16mm; }";
+    root.innerHTML = '<div class="sermon-print">' + printHTML() + "</div>"; if (ps) ps.textContent = "@page { size: A4 portrait; margin: 18mm 16mm; }";
     return true;
   }
-  function printPDF() { if (!plain().trim()) { status("원고를 먼저 작성해 주세요."); return; } if (preparePrint()) setTimeout(function () { window.print(); }, 30); }
   function help() {
     alert("1. 제목을 적고 원고를 작성합니다.\n2. 글자를 선택해 크기·색상·굵게·밑줄을 적용합니다.\n3. PPT에 보일 문장은 [대괄호]로 감쌉니다.\n4. /요3:16-17 또는 /1번 뒤에서 Enter를 누릅니다.\n5. 원고 저장 → PPT 만들기를 누릅니다.\n\n" +
       "노랑: PPT 핵심 문장 / 연한 빨강: 성경 / 연한 파랑: 교독문\n원고와 옵시디언에 표시되며 PPT 배경에는 들어가지 않습니다.\n오른쪽 카드에서 직접 수정하거나 ×로 삭제할 수 있습니다.\n원고에서 여러 절을 드래그한 뒤 선택 절 통합을 누르세요.\n같은 성경의 다른 장도 통합할 수 있습니다.\n\n" +
       "옵시디언: 같은 .md 파일을 읽기 보기로 열면 서식이 보입니다.\nHTML 서식이 들어 있어 소스 편집에서는 태그가 보일 수 있습니다.\n기존 v1 원고도 불러올 수 있습니다.\n\n" +
+      "위쪽 [저장]: 원고(.md)와 원고 PDF(글자 10pt · 행간 160%)를 같이 저장 / [불러오기]: 원고 불러오기\n" +
       "Ctrl+S 지정 폴더에 저장 / Ctrl+Shift+S 다른 이름으로 저장\nCtrl+Shift+E PPT를 다른 위치에 저장\nCtrl+O 불러오기 / Ctrl+B 굵게 / Ctrl+U 밑줄 / Ctrl+I 기울임\n\nPPT 글자 크기는 기본적으로 기존 템플릿을 따릅니다.\n오른쪽 카드는 슬라이드 구성 안내이며 실제 PPT 렌더링은 아닙니다.\n\n성경·교독문 자료는 ⚙ 설정에서 처음 한 번만 넣으면 돼요.");
   }
 
@@ -2409,7 +2439,7 @@ window.DESIGN_VERSION = 5;
     v.innerHTML = ""; v.classList.add("sermon2");
     titleIn = el("input", { cls: "in s2-title", placeholder: "설교 제목을 입력하세요" });
     titleIn.addEventListener("input", function () { modified = true; });
-    var top = el("div", { cls: "s2-top" }, [titleIn, btn("새 원고", newFile), btn("불러오기", openFile), btn("원고 저장", function () { saveFile(false); }), btn("원고 PDF", printPDF, "", "원고를 PDF로 저장하거나 인쇄해요 (글자 10pt · 행간 160%)"), el("button", { type: "button", id: "s2-make", cls: "b sm primary", text: "PPT 만들기", on: { click: function () { exportFile(false); } } }), btn("디자인", designPanel, "", "PPT 디자인 보기·바꾸기"), btn("사용 안내", help)]);
+    var top = el("div", { cls: "s2-top" }, [titleIn, btn("새 원고", newFile), el("button", { type: "button", id: "s2-make", cls: "b sm primary", text: "PPT 만들기", on: { click: function () { exportFile(false); } } }), btn("디자인", designPanel, "", "PPT 디자인 보기·바꾸기")]);
     ed = el("div", { id: "s2-ed", cls: "s2-ed", contenteditable: "true", spellcheck: "false", "data-ph": "이곳에 설교 원고를 작성하세요.\n\n화면에 보여 줄 문장은 [대괄호]로 감싸 주세요.\n성경: /요3:16-17   교독문: /1번\n명령어 뒤에서 Enter를 누르면 본문이 입력됩니다." });
     try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) { }
     setPlain("");
@@ -2478,9 +2508,10 @@ window.DESIGN_VERSION = 5;
 
   window.MannaSermon = {
     build: build, show: show, refresh: refresh,
+    save: function (asNew) { return saveFile(!!asNew); }, open: openFile, help: help, modified: function () { return modified; }, confirmLeave: confirmLeave,
     plain: function () { return ed ? plain() : ""; }, html: function () { return ed ? serialize() : ""; }, title: function () { return titleIn ? titleIn.value : ""; },
     load: function (d) { if (!ed || !d) return; if (d.html) loadDocument(d.html); else if (d.원고 != null) setPlain(d.원고); setTitle(d.제목 || ""); modified = true; refresh(); },
-    _t: { runs: runs, select: select, sel: sel, replaceText: replaceText, convertCurrent: convertCurrent, serialize: serialize, loadDocument: loadDocument, models: function () { return models; }, pick: pick, merge: merge, cards: function () { return cards; }, history: history, setSize: setSize, exportRuns: runs }
+    _t: { pdfPages: pdfPages, runs: runs, select: select, sel: sel, replaceText: replaceText, convertCurrent: convertCurrent, serialize: serialize, loadDocument: loadDocument, models: function () { return models; }, pick: pick, merge: merge, cards: function () { return cards; }, history: history, setSize: setSize, exportRuns: runs }
   };
 })();
 
@@ -2498,7 +2529,37 @@ window.DESIGN_VERSION = 5;
   function sunday() { try { return (window.JuboDate && window.JuboDate()) || ""; } catch (e) { return ""; } }
 
   /* ── 탭 ── */
+  /* 탭을 옮길 때, 저장 안 한 게 있으면 물어봐요 (‘저장 안 함’이어도 내용은 이 PC에 그대로 있어요) */
+  var curTab = null, skipSig = {};
+  function ask(title, msg) {
+    return new Promise(function (res) {
+      var wrap = el("div", { cls: "modal" }), done = function (v) { wrap.remove(); res(v); };
+      wrap.appendChild(el("div", { cls: "modal-box" }, [el("b", { text: title }), el("p", { text: msg }),
+        el("div", { cls: "folder-btns" }, [b("취소", function () { done("cancel"); }), el("span", {}, [b("저장 안 함", function () { done("discard"); }), " ", b("저장", function () { done("save"); }, "primary")])])]));
+      document.body.appendChild(wrap);
+    });
+  }
+  function leaveCheck(to) {
+    if (!curTab || curTab === to) return Promise.resolve(true);
+    if (curTab === "sermon" && window.MannaSermon && window.MannaSermon.modified()) {
+      var sig = window.MannaSermon.html() + "|" + window.MannaSermon.title(); if (skipSig.sermon === sig) return Promise.resolve(true);
+      return ask("원고 저장", "수정한 설교 원고를 저장할까요? 원고(.md)와 원고 PDF가 저장돼요.").then(function (a) {
+        if (a === "cancel") return false; if (a === "discard") { skipSig.sermon = sig; return true; }
+        return Promise.resolve(window.MannaSermon.save(false)).then(function (ok) { return ok !== false; });
+      });
+    }
+    if (curTab === "jubo" && window.JuboDirty && window.JuboDirty()) {
+      var js = JSON.stringify(window.JuboState ? window.JuboState() : ""); if (skipSig.jubo === js) return Promise.resolve(true);
+      return ask("주보 저장", "이번 주보를 저장할까요? 완성본 PDF와 백업 파일이 저장 폴더에 저장돼요.").then(function (a) {
+        if (a === "cancel") return false; if (a === "discard") { skipSig.jubo = js; return true; }
+        return Promise.resolve(window.JuboSaveAll()).then(function () { return true; });
+      });
+    }
+    return Promise.resolve(true);
+  }
+  function goTab(t) { leaveCheck(t).then(function (ok) { if (ok) showTab(t); }); }
   function showTab(t) {
+    curTab = t;
     Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
     $(".main-split").hidden = t !== "jubo";
     ["sermon", "song"].forEach(function (k) { var v = $("#" + k + "-view"); if (v) v.hidden = t !== k; });
@@ -2601,7 +2662,7 @@ window.DESIGN_VERSION = 5;
     if (window.JuboKV) window.JuboKV.get("manna.notesdir").then(function (h) { if (h) window.MannaNotesDir = h; });
     var g = $("#settings"); if (g) g.addEventListener("click", openSettings);
     Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function (b) {
-      b.addEventListener("click", function () { if (!b.disabled) showTab(b.getAttribute("data-tab")); });
+      b.addEventListener("click", function () { if (!b.disabled) goTab(b.getAttribute("data-tab")); });
     });
     var t = "jubo"; try { t = localStorage.getItem("manna.tab") || "jubo"; } catch (e) { }
     showTab(["sermon", "song"].indexOf(t) >= 0 ? t : "jubo");
@@ -3203,7 +3264,9 @@ window.DESIGN_VERSION = 5;
   /* ───────── 미리보기 ───────── */
   var timer = null;
   function schedule() { clearTimeout(timer); timer = setTimeout(renderPreview, 200); }
-  function changed() { if (state && state._빈양식) delete state._빈양식; save(); schedule(); }
+  var fileDirty = false;   // 마지막 [저장] 뒤에 고친 게 있는지 (탭 옮길 때 물어봐요)
+  function changed() { if (state && state._빈양식) delete state._빈양식; fileDirty = true; save(); schedule(); }
+  window.JuboDirty = function () { return fileDirty; };
   function renderPreview() {
     var box = $("#preview");
     box.innerHTML = Bulletin.render(state, previewMode);
@@ -3473,6 +3536,20 @@ window.DESIGN_VERSION = 5;
       }, Promise.resolve([]));
     });
   }
+  /* 다른 탭(설교 원고)도 같은 방법으로 PDF 파일을 바로 만들어요: pages = 쪽마다 HTML */
+  window.JuboSaveAll = function () { return saveAll(false); };
+  window.JuboHtmlToPdf = function (pages, wmm, hmm, dpi) {
+    dpi = dpi || 200; var pxw = wmm * 96 / 25.4, pxh = hmm * 96 / 25.4, pw = Math.round(wmm / 25.4 * dpi), ph = Math.round(hmm / 25.4 * dpi);
+    return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(allCSS).then(function (css) {
+      return pages.reduce(function (pr, h) {
+        return pr.then(function (acc) {
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + pw + '" height="' + ph + '" viewBox="0 0 ' + pxw + " " + pxh + '"><foreignObject x="0" y="0" width="' + pxw + '" height="' + pxh + '"><div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:0;background:#fff;width:' + pxw + "px;height:" + pxh + 'px">' +
+            "<style><![CDATA[" + xmlText(css) + "]]></style>" + h + "</div></foreignObject></svg>";
+          return svgToCanvas(svg, pw, ph).then(canvasJPEG).then(function (j) { acc.push(j); return acc; });
+        });
+      }, Promise.resolve([]));
+    }).then(function (imgs) { return makePDF(imgs, wmm / 25.4 * 72, hmm / 25.4 * 72); });
+  };
   function makePdfBlob() {
     return pageCanvases(PDF_DPI).then(function (cs) { return Promise.all(cs.map(canvasJPEG)); })
       .then(function (imgs) { return makePDF(imgs, 335 / 25.4 * 72, 212 / 25.4 * 72); });
@@ -3566,12 +3643,12 @@ window.DESIGN_VERSION = 5;
   }
   function downloadBlob(blob, name) { var a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click(); a.remove(); }
   function saveAll(forcePick) {
-    if (saving) return; saving = true;
+    if (saving) return Promise.resolve(false); saving = true;
     var msg = $("#printing-msg"), pdfName = "주보_" + state.표지.날짜 + ".pdf";
     save();
     var dirP = getDir(forcePick).catch(function (e) { return e && e.name === "AbortError" ? "cancel" : null; });
-    dirP.then(function (dir) {
-      if (dir === "cancel") { saving = false; showBanner("저장할 폴더를 고르지 않아서 파일은 저장하지 않았어요. 입력한 내용은 이 PC에 그대로 있어요."); return; }
+    return dirP.then(function (dir) {
+      if (dir === "cancel") { saving = false; showBanner("저장할 폴더를 고르지 않아서 파일은 저장하지 않았어요. 입력한 내용은 이 PC에 그대로 있어요."); return false; }
       msg.textContent = "저장하는 중… (PDF를 만드느라 몇 초 걸려요)"; msg.style.display = "block";
       var pdfErr = null;
       return Promise.all([backupBlob(), makePdfBlob().catch(function (e) { pdfErr = e; try { console.warn("PDF 만들기 실패:", e); } catch (e2) { } return null; })]).then(function (r) {
@@ -3589,11 +3666,13 @@ window.DESIGN_VERSION = 5;
           showBanner(where + "에 백업(" + BACKUP_NAME + ")은 저장했어요. 완성본 PDF는 이 브라우저에서 바로 만들지 못해서 인쇄 창을 열게요. 프린터를 ‘PDF로 저장’으로 골라 주세요.");
           doPrint("screen");
         } else showBanner(where + "에 저장했어요: " + pdfName + " (완성본), " + BACKUP_NAME + " (백업)");
+        fileDirty = false; return true;
       });
     }).catch(function (e) {
       msg.style.display = "none"; msg.textContent = "인쇄 준비 중…"; saving = false;
       try { console.warn("저장 실패:", e); } catch (e2) { }
       showBanner("저장하지 못했어요" + (e && e.message ? " (" + e.message + ")" : "") + ". 입력한 내용은 이 PC에 그대로 있어요. ⚙ 설정에서 저장 폴더를 다시 골라 주세요.");
+      return false;
     });
   }
   function loadFromFile() {
@@ -4212,14 +4291,15 @@ window.DESIGN_VERSION = 5;
     $("#form").addEventListener("scroll", function () { if (!markNav.t) markNav.t = setTimeout(function () { markNav.t = null; markNav(); }, 80); });
     if ($("#save-file")) $("#save-file").addEventListener("click", download);
     if ($("#save-pdf")) $("#save-pdf").addEventListener("click", savePDF);
-    $("#save-all").addEventListener("click", function () { saveAll(false); });
-    $("#load-all").addEventListener("click", loadFromFile);
+    function onSermon() { var sv = $("#sermon-view"); return sv && !sv.hidden && window.MannaSermon; }
+    $("#save-all").addEventListener("click", function () { if (onSermon()) window.MannaSermon.save(false); else saveAll(false); });
+    $("#load-all").addEventListener("click", function () { if (onSermon()) window.MannaSermon.open(); else loadFromFile(); });
     if ($("#save-ppt")) $("#save-ppt").addEventListener("click", savePPT);
 
     document.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === "s" || ev.key === "S")) { var sv = $("#sermon-view"); if (sv && !sv.hidden) return; ev.preventDefault(); saveAll(false); } });
     loadSaveDir();
     if ($("#backup")) $("#backup").addEventListener("click", function () { saveAll(false); });
-    $("#help").addEventListener("click", function () { $("#help-box").hidden = false; });
+    $("#help").addEventListener("click", function () { if (onSermon()) window.MannaSermon.help(); else $("#help-box").hidden = false; });
     $("#help-close").addEventListener("click", function () { $("#help-box").hidden = true; });
     $("#open-file").addEventListener("change", function (e) { if (e.target.files[0]) openFile(e.target.files[0]); e.target.value = ""; });
     $("#next-week").addEventListener("click", nextWeek);
