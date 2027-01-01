@@ -495,6 +495,11 @@ body.splitting, body.splitting * { cursor: col-resize !important; user-select: n
 .dev-note { flex-basis: 100%; background: #fff7dd; border: 1px solid #efe1a8; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
 .tabs .tab small { font-size: 11px; color: #9a7b2a; }
 .lab-val3 { grid-template-columns: 110px 1fr auto; }
+/* 설교 원고 PDF: 기본 10pt, 행간 160% */
+.sermon-print { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 10pt; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sermon-print h1 { font-size: 14pt; margin: 0 0 6mm; }
+.sermon-print p { margin: 0; line-height: 160%; white-space: pre-wrap; word-break: keep-all; }
+.sermon-print mark { color: inherit; }
 
 </style>
 <style id="page-size">@page { size: 297mm 210mm; margin: 0; }</style>
@@ -2373,6 +2378,18 @@ window.DESIGN_VERSION = 5;
     draw(); document.body.appendChild(box);
   }
 
+  /* 원고 PDF (인쇄 창에서 ‘PDF로 저장’): 기본 글자 10pt, 행간 160%. 원고에서 키운 글자는 같은 비율로 줄여요 */
+  function printHTML() {
+    var body = serialize().replace(MARKER, "").replace(/font-size:([\d.]+)pt/g, function (m, n) { return "font-size:" + g(+n * 10 / 16) + "pt"; });
+    var t = titleIn.value.trim();
+    return '<div class="sermon-print">' + (t ? "<h1>" + escH(t) + "</h1>" : "") + body + "</div>";
+  }
+  function preparePrint() {
+    var root = document.getElementById("print-root"), ps = document.getElementById("page-size"); if (!root) return false;
+    root.innerHTML = printHTML(); if (ps) ps.textContent = "@page { size: A4 portrait; margin: 18mm 16mm; }";
+    return true;
+  }
+  function printPDF() { if (!plain().trim()) { status("원고를 먼저 작성해 주세요."); return; } if (preparePrint()) setTimeout(function () { window.print(); }, 30); }
   function help() {
     alert("1. 제목을 적고 원고를 작성합니다.\n2. 글자를 선택해 크기·색상·굵게·밑줄을 적용합니다.\n3. PPT에 보일 문장은 [대괄호]로 감쌉니다.\n4. /요3:16-17 또는 /1번 뒤에서 Enter를 누릅니다.\n5. 원고 저장 → PPT 만들기를 누릅니다.\n\n" +
       "노랑: PPT 핵심 문장 / 연한 빨강: 성경 / 연한 파랑: 교독문\n원고와 옵시디언에 표시되며 PPT 배경에는 들어가지 않습니다.\n오른쪽 카드에서 직접 수정하거나 ×로 삭제할 수 있습니다.\n원고에서 여러 절을 드래그한 뒤 선택 절 통합을 누르세요.\n같은 성경의 다른 장도 통합할 수 있습니다.\n\n" +
@@ -2392,7 +2409,7 @@ window.DESIGN_VERSION = 5;
     v.innerHTML = ""; v.classList.add("sermon2");
     titleIn = el("input", { cls: "in s2-title", placeholder: "설교 제목을 입력하세요" });
     titleIn.addEventListener("input", function () { modified = true; });
-    var top = el("div", { cls: "s2-top" }, [titleIn, btn("새 원고", newFile), btn("불러오기", openFile), btn("원고 저장", function () { saveFile(false); }), el("button", { type: "button", id: "s2-make", cls: "b sm primary", text: "PPT 만들기", on: { click: function () { exportFile(false); } } }), btn("디자인", designPanel, "", "PPT 디자인 보기·바꾸기"), btn("사용 안내", help)]);
+    var top = el("div", { cls: "s2-top" }, [titleIn, btn("새 원고", newFile), btn("불러오기", openFile), btn("원고 저장", function () { saveFile(false); }), btn("원고 PDF", printPDF, "", "원고를 PDF로 저장하거나 인쇄해요 (글자 10pt · 행간 160%)"), el("button", { type: "button", id: "s2-make", cls: "b sm primary", text: "PPT 만들기", on: { click: function () { exportFile(false); } } }), btn("디자인", designPanel, "", "PPT 디자인 보기·바꾸기"), btn("사용 안내", help)]);
     ed = el("div", { id: "s2-ed", cls: "s2-ed", contenteditable: "true", spellcheck: "false", "data-ph": "이곳에 설교 원고를 작성하세요.\n\n화면에 보여 줄 문장은 [대괄호]로 감싸 주세요.\n성경: /요3:16-17   교독문: /1번\n명령어 뒤에서 Enter를 누르면 본문이 입력됩니다." });
     try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) { }
     setPlain("");
@@ -2451,6 +2468,7 @@ window.DESIGN_VERSION = 5;
       else if (k === "e" && ev.shiftKey) { ev.preventDefault(); exportFile(true); }
       else if (k === "o") { ev.preventDefault(); openFile(); }
     });
+    window.addEventListener("beforeprint", function () { if (!v.hidden && !document.body.classList.contains("is-printing")) { var r = document.getElementById("print-root"); if (r && !r.innerHTML.trim()) preparePrint(); } });
     setInterval(saveRecovery, 15000);
     window.addEventListener("beforeunload", function (ev) { if (modified) { saveRecovery(); ev.preventDefault(); ev.returnValue = ""; } });
     refresh();
