@@ -391,6 +391,111 @@ body.designing .dz-panel::before { content: "디자인 고치는 중 — 다 했
 .update-bar { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: #23546a; color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
 .update-bar .b { background: #fff; color: #23546a; }
 
+/* 만나 탭 */
+.tabs { display: flex; gap: 4px; padding: 6px 16px 0; background: #fff; border-bottom: 1px solid #dfe6e8; }
+.tabs .tab { border: 1px solid #dfe6e8; border-bottom: none; background: #f4f7f8; padding: 7px 16px; border-radius: 8px 8px 0 0; font: inherit; font-size: 14px; cursor: pointer; color: #3b5660; }
+.tabs .tab.on { background: #fff; color: #23546a; font-weight: 700; position: relative; top: 1px; }
+.tabs .tab:disabled { cursor: default; color: #a9b8bd; }
+.sermon { flex: 1; display: flex; gap: 16px; padding: 14px 16px; min-height: 0; background: #f6f9fa; }
+.sermon[hidden] { display: none; }
+.sermon .s-left { flex: 1 1 55%; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sermon .s-right { flex: 1 1 45%; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: auto; }
+.sermon .s-text { flex: 1; min-height: 300px; font-size: 15px; line-height: 1.7; resize: none; }
+.sermon .s-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.sermon .lg { font-size: 12px; padding: 2px 8px; border-radius: 6px; color: #333; }
+.sermon .s-design { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sermon .s-th { border: 2px solid transparent; border-radius: 8px; padding: 0; background: #fff; cursor: pointer; overflow: hidden; text-align: left; font: inherit; }
+.sermon .s-th img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.sermon .s-th span { display: block; font-size: 12px; padding: 4px 6px; }
+.sermon .s-th.on { border-color: #e07b2a; }
+.sermon .s-cards { display: flex; flex-direction: column; gap: 6px; }
+.sermon .s-card { border-left: 5px solid #68788e; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.sermon .s-card b { font-size: 12px; display: block; }
+.sermon .s-card p { font-size: 13px; margin: 2px 0 0; white-space: pre-wrap; }
+.sermon .s-make-row { display: flex; justify-content: flex-end; }
+.main-split[hidden], .actions [hidden] { display: none !important; }
+.folder-list { max-height: 50vh; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.folder-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #e3eaec; border-radius: 8px; }
+.folder-row .fr-name { flex: 1; font-size: 13px; word-break: break-all; }
+.folder-btns { display: flex; justify-content: space-between; margin-top: 4px; }
+.b.gear { font-size: 17px; padding: 4px 10px; }
+.set-box { width: min(520px, 94vw); gap: 10px; }
+.set-row { border: 1px solid #e3eaec; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.set-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.set-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.set-btns a.b { text-decoration: none; }
+.sermon .s-col { flex: 1 1 30%; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: auto; }
+.sermon .s-col.wide { flex: 1.4 1 40%; }
+.sermon.songs { flex-wrap: wrap; align-content: flex-start; }
+.sermon.songs > .s-col { height: calc(100% - 30px); }
+.sermon .foot { flex-basis: 100%; }
+.sermon .song-list { max-height: 60vh; overflow: auto; }
+.sermon .song-row { display: flex; align-items: center; gap: 8px; background: #fff; border-left-color: #2f7591; font-size: 13px; }
+.sermon .song-row.on { background: #e8f4f8; }
+.sermon .song-row .grow { flex: 1; }
+.sermon .warn { color: #b3261e; }
+.sermon .chk { font-size: 13px; display: flex; align-items: center; gap: 4px; }
+.sermon .part { background: #fff; border: 1px solid #e3eaec; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.sermon .part-h { display: flex; gap: 6px; align-items: center; }
+.sermon .part-h .in { flex: 1; min-width: 0; }
+.sermon .part-h .kind { flex: 0 0 96px; }
+/* 가운데 경계 끌기 */
+.splitter { flex: 0 0 10px; align-self: stretch; cursor: col-resize; position: relative; background: transparent; touch-action: none; outline: none; }
+.splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 2px; background: #dfe6e8; transition: background .15s; }
+.splitter:hover::after, .splitter.on::after, .splitter:focus-visible::after { background: #7fb9cb; left: 3px; width: 4px; }
+.sermon > .splitter { margin: 0 -13px; }
+body.splitting, body.splitting * { cursor: col-resize !important; user-select: none !important; }
+.sermon.songs > .splitter { height: calc(100% - 30px); }
+.nm-col { cursor: pointer; min-height: 40px; }
+.nm-col.on { background: #fff3e0; border: 1.5px solid #e6931f; }
+.nm-others.on::before { color: #e6931f; font-weight: 700; }
+#form > [hidden] { display: none !important; }
+/* 설교 PPT 탭 (SermonTool과 같은 화면) */
+.sermon.sermon2 { flex-direction: column; gap: 8px; }
+.s2-top { display: flex; gap: 6px; align-items: center; }
+.s2-top .s2-title { flex: 1; min-width: 220px; font-size: 15px; }
+.s2-split { flex: 1; display: flex; gap: 16px; min-height: 0; }
+.s2-split > .splitter { margin: 0 -13px; }
+.s2-left, .s2-right { min-height: 0; }
+.s2-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.s2-row .grow { flex: 1; }
+.s2-num { width: 64px !important; padding: 3px 5px !important; }
+.sermon .b.on { background: #23546a; color: #fff; }
+.muted { color: #7a8a90; white-space: pre-line; }
+.s2-ed { flex: 1; min-height: 260px; overflow: auto; background: #fff; border: 1px solid #cfd9dc; border-radius: 8px; padding: 12px 14px; font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 16pt; line-height: 1.35; outline: none; white-space: pre-wrap; word-break: keep-all; }
+.s2-ed:focus { border-color: #7fb9cb; box-shadow: 0 0 0 2px #cde6ee; }
+.s2-ed p { margin: 0; }
+.s2-ed:empty::before, .s2-ed > p:only-child:has(> br:only-child)::before { content: attr(data-ph); color: #9aa8ad; white-space: pre-line; position: absolute; pointer-events: none; }
+::highlight(manna-message) { background-color: #fff1a8; }
+::highlight(manna-bible) { background-color: #ffe2df; }
+::highlight(manna-kyodok) { background-color: #dcecff; }
+::highlight(manna-blank) { background-color: #e5e9ef; }
+::highlight(manna-hb) { color: #c44d47; }
+::highlight(manna-hk) { color: #356cba; }
+.s2-status { min-height: 1.2em; color: #465b7a; }
+.s2-cards { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
+.s-card2 { background: #fff; border: 1px solid #dce3ef; border-left: 5px solid #68788e; border-radius: 8px; padding: 6px 10px 8px; }
+.s-card2.on { border-width: 2px 2px 2px 5px; border-top-color: #315bc4; border-right-color: #315bc4; border-bottom-color: #315bc4; }
+.s-card2.sel { background: #eef3fd; }
+.sc-h { display: flex; align-items: center; gap: 4px; }
+.sc-t { flex: 1; text-align: left; border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 13px; padding: 3px; cursor: pointer; }
+.sc-x { border: 0; background: transparent; font-size: 18px; line-height: 1; width: 26px; height: 26px; cursor: pointer; color: #667; }
+.sc-body { font-size: 11pt; padding: 5px; border-radius: 4px; background: #f7f9fd; min-height: 48px; max-height: 104px; overflow: auto; outline: none; white-space: pre-wrap; }
+.sc-body p { margin: 0; }
+.sc-body.ro { color: #68788e; min-height: 0; }
+.sc-body:focus { box-shadow: 0 0 0 2px #cde0f5; }
+.sc-body:empty::before { content: attr(data-ph); color: #9aa8ad; }
+.s2-foot { margin: 0; }
+.design-float { position: fixed; top: 110px; right: 24px; z-index: 60; width: 340px; background: #fff; border: 1px solid #cfd9dc; border-radius: 12px; box-shadow: 0 10px 30px rgba(20, 50, 60, .18); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.df-h { display: flex; justify-content: space-between; align-items: center; }
+.df-th { border: 2px solid #e07b2a; border-radius: 8px; overflow: hidden; }
+.df-th img { width: 100%; display: block; }
+.df-th span { display: block; font-size: 12px; padding: 4px 6px; }
+.df-none { aspect-ratio: 16/9; display: grid; place-items: center; background: #f4f7f8; color: #7a8a90; }
+.dev-note { flex-basis: 100%; background: #fff7dd; border: 1px solid #efe1a8; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.tabs .tab small { font-size: 11px; color: #9a7b2a; }
+.lab-val3 { grid-template-columns: 110px 1fr auto; }
+
 </style>
 <style id="page-size">@page { size: 297mm 210mm; margin: 0; }</style>
 <script>
@@ -828,7 +933,7 @@ window.DESIGN_VERSION = 5;
     h += Z("소식장식", deco(dc.교회소식아래)) || '<div class="deco-gap"></div>';
     h += Z("헌금계좌", '<p class="acct"><span class="lbl">' + esc(t.헌금계좌) + "</span>" + pre(info.헌금계좌) + "</p>");
     h += Z("약도", '<h3 class="map-h">' + esc(t.오시는길) + '</h3><div class="map art">' + mapInner(data, mode) + "</div>");
-    h += Z("주소연락처", '<p class="info"><span class="lbl">' + esc(t.주소) + "</span>" + esc(info.주소) + '</p><p class="info"><span class="lbl">' + esc(t.연락처) + "</span>" + esc(info.연락처) + "</p>") + extras("1-2") + "</div>";
+    h += Z("주소연락처", '<p class="info"><span class="lbl">' + esc(t.주소) + "</span>" + esc(info.주소) + '</p><p class="info"><span class="lbl">' + esc(t.연락처) + "</span>" + esc(info.연락처) + "</p>" + (info.더줄 || []).filter(function (r) { return (r[0] || "").trim() || (r[1] || "").trim(); }).map(function (r) { return '<p class="info"><span class="lbl">' + esc(r[0]) + "</span>" + esc(r[1]) + "</p>"; }).join("")) + extras("1-2") + "</div>";
 
     h += '<div class="col cover">';
     if (dc.표지위) h += '<div class="clouds"' + za("구름") + '><img class="art" src="' + asset(dc.표지위) + '" alt=""></div>';
@@ -1125,6 +1230,1568 @@ window.DESIGN_VERSION = 5;
 
 </script>
 <script>
+/* 만나: 설교·주일 예배·찬양 PPT 규칙 (만나 원본 파이썬을 그대로 옮김, 화면과 무관) */
+(function (root) {
+  var HEADER = /^(?:[가-힣\d]+\s*\d+:\d+(?:[,\-\d\s:]+)?|교독\s*\d+번)$/;
+  var BIBLE_REF = /[가-힣\d]+?\s*\d+:\d+(?:[,\-\d :]*\d)?/g;
+
+  /* ── 1. 원고 [대괄호] → 슬라이드 ── */
+  function parseSlides(text) {
+    text = String(text || "").replace(/==(\[[^\[\]]*\])==/g, "  $1  ");   // 옛 형광펜 ==[...]== (글자 수는 그대로)
+    var out = [], bibleTitle = "", kyodokTitle = "";
+    function prose(start, end) {
+      var pending = null, offset = start, seg = text.slice(start, end);
+      var lines = seg.match(/[^\n]*\n|[^\n]+$/g) || [];
+      lines.forEach(function (line) {
+        var s = line.trim();
+        if (HEADER.test(s)) {
+          if (pending !== null && text.slice(pending, offset).trim()) out.push({ kind: "manuscript", title: "", text: text.slice(pending, offset), start: pending, end: offset });
+          pending = null;
+          if (s.indexOf("교독") === 0) kyodokTitle = s; else bibleTitle = s;
+        } else if (s && pending === null) pending = offset;
+        offset += line.length;
+      });
+      if (pending !== null && text.slice(pending, end).trim()) out.push({ kind: "manuscript", title: "", text: text.slice(pending, end), start: pending, end: end });
+    }
+    var re = /\[[^\[\]]*\]/g, m, last = 0;
+    while ((m = re.exec(text))) {
+      prose(last, m.index);
+      var body = m[0].slice(1, -1), kind = "message", title = "", before = text.slice(0, m.index), t;
+      if (body.trim() === "" || body.trim() === "-") kind = "blank";
+      else if (/인도자|회중|다같이/.test(body)) { t = before.match(/교독\s*\d+번/g); kind = "kyodok"; title = t ? t[t.length - 1] : kyodokTitle; }
+      else if (/\d+\./.test(body)) { t = before.match(BIBLE_REF); kind = "bible"; title = t ? t[t.length - 1].trim() : bibleTitle; }
+      out.push({ kind: kind, title: title, text: body, start: m.index, end: m.index + m[0].length });
+      last = m.index + m[0].length;
+    }
+    prose(last, text.length);
+    return out;
+  }
+
+  /* ── 2. 성경·교독 명령 (/요3:16-17, /12번) ── */
+  function expandCommand(line, bible, kyodok) {
+    bible = bible || {}; kyodok = kyodok || {};
+    var clean = String(line).trim(), m = /^\/\s*(?:교독\s*)?(\d+)번$/.exec(clean);
+    if (m) {
+      var n = m[1], es = kyodok[n + "번"] || kyodok["교독" + n + "번"] || [];
+      if (!es.length) return line;
+      var rows = ["교독 " + n + "번"];
+      for (var i = 0; i < es.length; i++) {
+        var body = es[i].role.trim() + ": " + es[i].text.trim();
+        if (es[i].role.trim() === "인도자" && i + 1 < es.length && es[i + 1].role.trim() === "회중") { i++; body += "\n회중: " + es[i].text.trim(); }
+        rows.push("[" + body + "]");
+      }
+      return rows.join("\n");
+    }
+    m = /^\/([가-힣\d]+?)\s*(\d+):(\d+)(?:-(\d+))?$/.exec(clean);
+    if (!m) return line;
+    var book = m[1], ch = m[2], a = +m[3], b = +(m[4] || m[3]), bk = (bible[book + ch + ":" + a] || !BOOKS[book]) ? book : BOOKS[book];
+    if (!(1 <= a && a <= b && b <= 200)) return line;
+    // 번역에서 두 절이 한 문장으로 묶인 곳은 자료에 ‘신6:18-19’처럼 들어 있어요: 그 절들은 한 번에 "18-19."로
+    var rows = [], used = {};
+    for (var v = a; v <= b; v++) {
+      var t = String(bible[bk + ch + ":" + v] || "").trim(), lab = String(v);
+      if (!t) { var rk = rangeKey(bible, bk + ch, v); if (rk) { if (used[rk]) continue; used[rk] = 1; t = String(bible[rk] || "").trim(); lab = rk.split(":")[1]; } }
+      if (!t) return line;   // 한 절이라도 없으면 그대로 (몰래 빼먹지 않음)
+      rows.push("[" + lab + ". " + t + "]");
+    }
+    return book + ch + ":" + a + (a !== b ? "-" + b : "") + "\n" + rows.join("\n");
+  }
+  // 주보처럼 ‘에베소서 4:31-32’로 써도 자료의 ‘엡4:31’을 찾게
+  var BOOKS = {"창세기": "창", "출애굽기": "출", "레위기": "레", "민수기": "민", "신명기": "신", "여호수아": "수", "사사기": "삿", "룻기": "룻", "사무엘상": "삼상", "사무엘하": "삼하", "열왕기상": "왕상", "열왕기하": "왕하", "역대상": "대상", "역대하": "대하", "에스라": "스", "느헤미야": "느", "에스더": "에", "욥기": "욥", "시편": "시", "잠언": "잠", "전도서": "전", "아가": "아", "이사야": "사", "예레미야": "렘", "예레미야애가": "애", "에스겔": "겔", "다니엘": "단", "호세아": "호", "요엘": "욜", "아모스": "암", "오바댜": "옵", "요나": "욘", "미가": "미", "나훔": "나", "하박국": "합", "스바냐": "습", "학개": "학", "스가랴": "슥", "말라기": "말", "마태복음": "마", "마가복음": "막", "누가복음": "눅", "요한복음": "요", "사도행전": "행", "로마서": "롬", "고린도전서": "고전", "고린도후서": "고후", "갈라디아서": "갈", "에베소서": "엡", "빌립보서": "빌", "골로새서": "골", "데살로니가전서": "살전", "데살로니가후서": "살후", "디모데전서": "딤전", "디모데후서": "딤후", "디도서": "딛", "빌레몬서": "몬", "히브리서": "히", "야고보서": "약", "베드로전서": "벧전", "베드로후서": "벧후", "요한일서": "요일", "요한이서": "요이", "요한삼서": "요삼", "유다서": "유", "요한계시록": "계", "계시록": "계"};
+  var RANGES = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  function rangeKey(bible, bookCh, v) {
+    var idx = RANGES && RANGES.get(bible);
+    if (!idx) { idx = {}; Object.keys(bible).forEach(function (k) { var m = /^(.+?\d+):(\d+)-(\d+)$/.exec(k); if (m) for (var x = +m[2]; x <= +m[3]; x++) idx[m[1] + ":" + x] = k; }); if (RANGES) RANGES.set(bible, idx); }
+    return idx[bookCh + ":" + v] || null;
+  }
+  function commandExpansions(text, bible, kyodok) {
+    var re = /\/(?:교독\s*)?\d+번|\/[가-힣\d]+?\s*\d+:\d+(?:-\d+)?/g, m, reps = [];
+    while ((m = re.exec(text))) {
+      var r = expandCommand(m[0], bible, kyodok); if (r === m[0]) continue;
+      var s = m.index, e = s + m[0].length;
+      if (text.slice(Math.max(0, s - 2), s) === "==" && text.slice(e, e + 2) === "==") { s -= 2; e += 2; }
+      if (text.slice(0, s).trim()) r = "\n" + r;
+      if (text.slice(e).trim()) r += "\n";
+      reps.push([s, e, r]);
+    }
+    return reps;
+  }
+  function convertCommand(text, bible, kyodok) {
+    var reps = commandExpansions(text, bible, kyodok);
+    for (var i = reps.length - 1; i >= 0; i--) text = text.slice(0, reps[i][0]) + reps[i][2] + text.slice(reps[i][1]);
+    return text;
+  }
+
+  /* ── 7. 절기 ── */
+  function D(y, mo, d) { return new Date(Date.UTC(y, mo - 1, d)); }
+  function add(dt, n) { return new Date(dt.getTime() + n * 864e5); }
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return D(y, Math.floor((h + l - 7 * m + 114) / 31), (h + l - 7 * m + 114) % 31 + 1);
+  }
+  function adventStart(y) { var x = D(y, 12, 25), wd = x.getUTCDay(); return add(x, -(wd || 7) - 21); }
+  function thanksgiving(y) { var f = D(y, 11, 1); return add(f, (7 - f.getUTCDay()) % 7 + 14); }
+  function seasonFor(iso) {
+    var p = String(iso || "").split("-").map(Number), day = p.length === 3 ? D(p[0], p[1], p[2]) : (function () { var n = new Date(); return D(n.getFullYear(), n.getMonth() + 1, n.getDate()); })();
+    var y = day.getUTCFullYear(), mo = day.getUTCMonth() + 1, dd = day.getUTCDate();
+    if ((mo === 12 && dd >= 27) || (mo === 1 && dd <= 10)) return "newyear";
+    if (day >= adventStart(y) && day <= D(y, 12, 26)) return "advent";
+    var ea = easter(y);
+    if (day >= add(ea, -46) && day < ea) return "lent";
+    if (day >= add(ea, 49) && day <= add(ea, 55)) return "pentecost";
+    if (day >= ea && day < add(ea, 49)) return "easter";
+    var th = thanksgiving(y); if (day >= add(th, -13) && day <= th) return "thanks";
+    return "basic";
+  }
+  var THEMES = [
+    { key: "basic", name: "기본", text: "#ffffff", accent: "#9fb8e6" },
+    { key: "advent", name: "대림 · 성탄", text: "#fff8e6", accent: "#f2c76b" },
+    { key: "newyear", name: "송구영신 · 신년", text: "#ffffff", accent: "#f5d27a" },
+    { key: "lent", name: "사순 · 고난", text: "#f3ecf6", accent: "#c7a6d8" },
+    { key: "easter", name: "부활", text: "#3b2a1a", accent: "#c47a2c" },
+    { key: "pentecost", name: "성령강림", text: "#fff4ea", accent: "#ffb15c" },
+    { key: "thanks", name: "추수감사", text: "#fff6e8", accent: "#f0b257" }];
+  function theme(k) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].key === k) return THEMES[i]; return THEMES[0]; }
+
+  /* ── 8. 글자 맞추기 ── */
+  var TEXT_W = 11.8, TEXT_H = 5.1, SW = 13.333333, SH = 7.5;
+  function fittedSize(lines, largest, smallest, boxW) {
+    largest = largest == null ? 48 : largest; smallest = smallest == null ? 26 : smallest;
+    var longest = Math.max.apply(null, (lines.length ? lines : [""]).map(function (l) { return Array.from(l).length; }).concat([1]));
+    var size = Math.floor((boxW || TEXT_W) * 72 * 0.92 / Math.max(longest, 1));
+    if (lines.length >= 4) largest = Math.min(largest, 40);
+    return Math.max(smallest, Math.min(largest, size));
+  }
+  function wide(c) { var x = c.codePointAt(0); return (x >= 0x1100 && x <= 0x115F) || (x >= 0x2E80 && x <= 0xA4CF) || (x >= 0xAC00 && x <= 0xD7A3) || (x >= 0xF900 && x <= 0xFAFF) || (x >= 0xFE30 && x <= 0xFE4F) || (x >= 0xFF00 && x <= 0xFF60) || (x >= 0xFFE0 && x <= 0xFFE6) || (x >= 0x3000 && x <= 0x303F); }
+  function width(t) { return Array.from(t).reduce(function (s, c) { return s + (c === " " ? 0.35 : wide(c) ? 1 : 0.6); }, 0); }
+  function wrap(line, size, boxW) {
+    var limit = (boxW || TEXT_W) * 72 / size, rows = [], row = "";
+    line.split(/\s+/).filter(Boolean).forEach(function (w) { if (row && width(row + " " + w) > limit) { rows.push(row); row = w; } else row = row ? row + " " + w : w; });
+    return rows.concat([row]);
+  }
+  function capacity(size, boxH) { return Math.floor((boxH || TEXT_H) * 72 / (size * 1.5)); }
+  function textPages(lines, smallest, box) {
+    smallest = smallest || 32; box = box || {};
+    var bw = box.w, bh = box.h, top = box.max || 48, steps = box.steps || [40, 36, smallest];
+    lines = lines.filter(function (l) { return l.trim(); }); if (!lines.length) lines = [""];
+    var size = fittedSize(lines, top, 1, bw);
+    if (size >= smallest && lines.length <= capacity(size, bh)) return { size: size, pages: [lines] };
+    for (var i = 0; i < steps.length; i++) { size = steps[i]; if (lines.reduce(function (s, l) { return s + wrap(l, size, bw).length; }, 0) <= capacity(size, bh)) return { size: size, pages: [lines] }; }
+    size = smallest; var most = capacity(size, bh), units = [];
+    lines.forEach(function (l) { var rows = wrap(l, size, bw), count = Math.ceil(rows.length / most), step = Math.ceil(rows.length / count); for (var k = 0; k < rows.length; k += step) { var part = rows.slice(k, k + step); units.push([part.join(" "), part.length]); } });
+    function fill(limit) { var pages = [[]], used = 0; units.forEach(function (u) { if (pages[pages.length - 1].length && used + u[1] > limit) { pages.push([]); used = 0; } pages[pages.length - 1].push(u[0]); used += u[1]; }); return pages; }
+    var fewest = fill(most).length, maxRows = Math.max.apply(null, units.map(function (u) { return u[1]; })), lim = most;
+    for (var n = 1; n <= most; n++) if (fill(n).length === fewest && n >= maxRows) { lim = n; break; }
+    return { size: size, pages: fill(lim) };
+  }
+
+  /* ── 설교 → 화면 목록 (절기 테마) ── */
+  function cleanLines(kind, text, church) {
+    return text.split("\n").map(function (l) {
+      l = l.trim();
+      if (kind === "bible") l = l.replace(/^\d+(?:-\d+)?\.\s*/, "");
+      if (kind === "kyodok") l = church ? l.replace(/^(인도자|회중|다같이)\s*:\s*/, "") : l.replace(/^다같이\s*:\s*/, "");
+      return l;
+    }).filter(Boolean);
+  }
+  function sermonThemeItems(text, title) {
+    var items = title ? [{ kind: "title", title: title }] : [];
+    parseSlides(text).forEach(function (s) {
+      if (s.kind === "manuscript" || s.kind === "blank") items.push({ kind: "blank" });
+      else items.push({ kind: "text", lines: cleanLines(s.kind, s.text), caption: s.kind === "message" ? "" : s.title });
+    });
+    return items;
+  }
+
+  /* ── PPT 만들기 (절기 테마) ── */
+  function hx(c) { return String(c || "#000").replace("#", "").toUpperCase(); }
+  function newDeck(Lib) { var P = new (Lib || root.PptxGenJS)(); P.defineLayout({ name: "W16", width: SW, height: SH }); P.layout = "W16"; return P; }
+  function addText(s, lines, o) {
+    s.addText(lines.map(function (l, i) { return { text: l, options: { breakLine: i < lines.length - 1 } }; }), Object.assign({
+      margin: 0, fontFace: "맑은 고딕", lang: "ko-KR", lineSpacingMultiple: 1.25, paraSpaceBefore: 0, paraSpaceAfter: 0, fit: "none", wrap: true
+    }, o));
+  }
+  function exportThemed(items, bgData, look, Lib, showCaption) {
+    if (!items.length) throw new Error("만들 슬라이드가 없어요.");
+    var P = newDeck(Lib), x = (SW - TEXT_W) / 2, screens = [];
+    items.forEach(function (it) { if (it.kind === "text") { var tp = textPages(it.lines || []); tp.pages.forEach(function (pg) { screens.push(Object.assign({}, it, { lines: pg, size: tp.size })); }); } else screens.push(it); });
+    screens.forEach(function (it) {
+      var s = P.addSlide(); if (bgData) s.addImage({ data: bgData, x: 0, y: 0, w: SW, h: SH });
+      if (it.kind === "blank") return;
+      if (it.kind === "image") { s.background = { color: "FFFFFF" }; s.addImage({ data: it.image, x: 0, y: 0, w: SW, h: SH, sizing: { type: "contain", w: SW, h: SH } }); return; }
+      if (it.kind === "title") {
+        addText(s, [it.title || ""], { x: x, y: 2.3, w: TEXT_W, h: 1.6, fontSize: 54, bold: true, color: hx(look.text), align: "center", valign: "bottom" });
+        if (it.subtitle) addText(s, [it.subtitle], { x: x, y: 4.1, w: TEXT_W, h: 0.8, fontSize: 24, color: hx(look.accent), align: "center", valign: "top" });
+        return;
+      }
+      var lines = (it.lines || []).filter(function (l) { return l.trim(); }); if (!lines.length) lines = [""];
+      addText(s, lines, { x: x, y: 1.2, w: TEXT_W, h: TEXT_H, fontSize: it.size || fittedSize(lines), bold: it.kind === "lyrics", color: hx(look.text), align: "center", valign: "middle" });
+      if (showCaption !== false && it.caption) addText(s, [it.caption], { x: x, y: 6.75, w: TEXT_W, h: 0.45, fontSize: 16, color: hx(look.accent), align: "right", valign: "bottom" });
+    });
+    return { deck: P, count: screens.length };
+  }
+
+  /* ── PPT 만들기 (교회 템플릿 배경) ── */
+  function box(b) { return { x: b.x / 100 * SW, y: b.y / 100 * SH, w: b.w / 100 * SW, h: b.h / 100 * SH }; }
+  function exportChurch(text, title, cfg, Lib) {
+    var P = newDeck(Lib), n = 0, bg = cfg.배경 || {}, pics = cfg.그림 || {}, plain = cfg.바탕색 || "FBFBFB";
+    var B = bg.성경봉독 || {}, K = bg.성시교독 || {};
+    function slide(pic) { var s = P.addSlide(); n++; s.background = { color: plain }; if (pic && pics[pic]) s.addImage({ data: pics[pic], x: 0, y: 0, w: SW, h: SH }); return s; }
+    function place(s, lines, c, extra) {
+      var b = box(c), tp = textPages(lines, 28, { w: b.w, h: b.h, max: c.크기 || 50, steps: [44, 40, 36, 32, 28] });
+      return { tp: tp, put: function (s2, pg) { addText(s2, pg, Object.assign({ x: b.x, y: b.y, w: b.w, h: b.h, fontSize: tp.size, color: hx(c.색), fontFace: c.글꼴 || "맑은 고딕", align: c.정렬 || "left", valign: "middle" }, extra || {})); } };
+    }
+    function head(s, c, t) { if (!c || !t) return; var b = box(c); addText(s, [t], { x: b.x, y: b.y, w: b.w, h: b.h, fontSize: c.크기 || 28, color: hx(c.색), fontFace: c.글꼴 || "맑은 고딕", align: c.정렬 || "right", valign: "middle" }); }
+    if (title) { var s0 = slide(null); addText(s0, [title], { x: 0.8, y: 2.3, w: 11.73, h: 2.4, fontSize: 54, bold: true, color: "222222", align: "center", valign: "middle", fontFace: (B.본문칸 && B.본문칸.글꼴) || "맑은 고딕" }); }
+    parseSlides(text).forEach(function (sl) {
+      if (sl.kind === "manuscript" || sl.kind === "blank") { slide(null); return; }
+      if (sl.kind === "bible" && B.본문칸) {
+        var lines = cleanLines("bible", sl.text, true), pl = place(null, lines, B.본문칸);
+        pl.tp.pages.forEach(function (pg) { var s = slide(B.그림); head(s, B.제목칸, sl.title); pl.put(s, pg); });
+        return;
+      }
+      if (sl.kind === "kyodok" && K.회중칸) {
+        var rows = sl.text.split("\n").map(function (l) { return l.trim(); }).filter(Boolean), lead = [], cong = [];
+        rows.forEach(function (r) { (/^인도자\s*:/.test(r) ? lead : cong).push(r.replace(/^(인도자|회중|다같이)\s*:\s*/, "")); });
+        var s = slide(K.그림); head(s, K.제목칸, sl.title);
+        if (lead.length && K.인도자칸) place(null, lead, K.인도자칸).put(s, lead);
+        if (cong.length) place(null, cong, K.회중칸).put(s, cong);
+        return;
+      }
+      var ls = cleanLines(sl.kind, sl.text, true), s2 = slide(null);
+      addText(s2, ls, { x: 0.92, y: 1.5, w: 11.5, h: 4.5, fontSize: fittedSize(ls, 44, 28, 11.5), color: "222222", align: "center", valign: "middle", fontFace: (B.본문칸 && B.본문칸.글꼴) || "맑은 고딕" });
+    });
+    if (!n) throw new Error("만들 슬라이드가 없어요.");
+    return { deck: P, count: n };
+  }
+
+
+  /* ── 3. 찬양 가사 ── */
+  var LABEL = /^[\[\(]?\s*((?:\d+)\s*절|후렴(?:\s*\d+)?|브릿지|브리지|간주|엔딩|코러스|프리\s*코러스|verse\s*\d+|chorus|pre[\s-]*chorus|bridge|ending|tag|intro|outro|[vV]\d+|[cC]\d*|[bB]\d*)\s*[\]\)]?\s*:?\s*$/i;
+  var ALIASES = { "코러스": "후렴", chorus: "후렴", c: "후렴", "브리지": "브릿지", bridge: "브릿지", b: "브릿지", ending: "엔딩", outro: "엔딩", "pre-chorus": "프리코러스", prechorus: "프리코러스" };
+  function normalizeLabel(v) {
+    var clean = v.trim().replace(/^[\[\]()]+|[\[\]()]+$/g, "").replace(/:$/, "").replace(/\s+/g, "").toLowerCase(), m;
+    if ((m = /^(?:verse|v)?(\d+)(?:절)?$/.exec(clean))) return (+m[1]) + "절";
+    if ((m = /^(?:후렴|chorus|c|코러스)(\d+)$/.exec(clean))) return "후렴" + (+m[1]);
+    clean = clean.replace(/-/g, "");
+    return ALIASES[clean] || ALIASES[v.trim().toLowerCase()] || clean;
+  }
+  function parseLyrics(text) {
+    var sections = [], lines = [], label = null, counter = 0;
+    function has(n) { return sections.some(function (s) { return s.label === n; }); }
+    function flush() {
+      if (lines.length) {
+        var name = label;
+        if (name === null) { counter++; name = counter + "절"; while (has(name)) { counter++; name = counter + "절"; } }
+        sections.push({ label: name, lines: lines });
+      }
+      lines = []; label = null;
+    }
+    String(text || "").replace(/\r\n/g, "\n").split("\n").forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { if (lines.length) flush(); return; }
+      var m = LABEL.exec(line);
+      if (m) { flush(); label = normalizeLabel(m[1]); if (/^\d+절$/.test(label)) counter = Math.max(counter, parseInt(label, 10)); return; }
+      lines.push(line);
+    });
+    flush();
+    return sections;
+  }
+  function orderedSections(sections, order) {
+    if (!String(order || "").trim()) return { list: sections.slice(), missing: [] };
+    var look = {}; sections.forEach(function (s) { look[s.label] = s; });
+    var list = [], missing = [];
+    order.trim().split(/[\s,\-→>\/·]+/).filter(Boolean).forEach(function (t) {
+      var n = normalizeLabel(t), s = look[n]; if (!s && n === "후렴") s = look["후렴1"];
+      if (s) list.push(s); else missing.push(t);
+    });
+    return { list: list, missing: missing };
+  }
+  function splitLines(lines, per) {
+    per = Math.max(1, per | 0); var count = Math.ceil(lines.length / per), out = [], idx = 0;
+    for (var rem = count; rem > 0; rem--) { var size = Math.ceil((lines.length - idx) / rem); out.push(lines.slice(idx, idx + size)); idx += size; }
+    return out;
+  }
+  function songTitle(song) { return song.title || "제목 없는 곡"; }
+  function songSlides(song, per) {
+    var secs = parseLyrics(song.lyrics), meta = song.meta || {};
+    if (!secs.length && (meta.images || []).length) return [];
+    if (!secs.length) throw new Error('"' + songTitle(song) + '"의 가사를 먼저 입력해 주세요.');
+    var o = orderedSections(secs, song.order);
+    if (o.missing.length) throw new Error('"' + songTitle(song) + '" 순서에 없는 부분이 있어요: ' + o.missing.join(", ") + "\n가사에 있는 부분: " + secs.map(function (x) { return x.label; }).join(", "));
+    var out = [];
+    o.list.forEach(function (sec) { (meta.keep_slides ? [sec.lines] : splitLines(sec.lines, per || 2)).forEach(function (ch) { out.push({ lines: ch, caption: song.title, label: sec.label }); }); });
+    return out;
+  }
+  function parseNumber(q) { var m = /^(?:새\s*)?(?:찬송가|찬송)?\s*(\d{1,4})\s*(?:장|번)?$/.exec(String(q || "").trim()); return m ? String(+m[1]) : null; }
+  function titleAndNumber(name) {
+    var stem = String(name || "").replace(/\.pptx$/i, ""), m = /^\s*(?:새\s*)?(?:찬송가|찬송)?\s*(\d{1,4})\s*(?:장|번)?\s*[\.\-_)]?\s*/.exec(stem);
+    if (m && stem.slice(m[0].length).trim()) return [stem.slice(m[0].length).trim(), String(+m[1])];
+    return [stem.trim(), ""];
+  }
+  function key(t) { return String(t || "").replace(/\s+/g, "").toLowerCase(); }
+  function searchSongs(songs, q) {
+    if (!String(q || "").trim()) return songs.slice();
+    var n = parseNumber(q);
+    if (n) { var ex = songs.filter(function (s) { return String((s.meta || {}).number || "").trim() === n; }); if (ex.length) return ex; }
+    var k = key(q), hits = songs.filter(function (s) { return key(s.title).indexOf(k) >= 0; });
+    return hits.concat(songs.filter(function (s) { return hits.indexOf(s) < 0 && key(s.lyrics).indexOf(k) >= 0; }));
+  }
+  function songsToItems(songs, per, titleSlides, blankBetween, scores) {
+    var items = [];
+    songs.forEach(function (song, i) {
+      if (i && blankBetween !== false) items.push({ kind: "blank" });
+      if (titleSlides !== false) items.push({ kind: "title", title: song.title || "찬양", subtitle: (song.meta || {}).number ? song.meta.number + "장" : "" });
+      var imgs = (song.meta || {}).images || [];
+      if (scores && imgs.length) { imgs.forEach(function (im) { items.push({ kind: "image", image: im }); }); return; }
+      var sl = songSlides(song, per);
+      if (!sl.length && imgs.length) { imgs.forEach(function (im) { items.push({ kind: "image", image: im }); }); return; }
+      sl.forEach(function (x) { items.push({ kind: "lyrics", lines: x.lines, caption: x.caption }); });
+    });
+    return items;
+  }
+
+  /* ── 5. 교회 찬양 PPT 가져오기 (.pptx, 브라우저 JSZip) ── */
+  function importSongPptx(buf, fileName, JSZipLib) {
+    var Z = JSZipLib || root.JSZip;
+    return Z.loadAsync(buf).then(function (zip) {
+      function txt(p) { var f = zip.file(p); return f ? f.async("string") : Promise.resolve(""); }
+      return Promise.all([txt("ppt/presentation.xml"), txt("ppt/_rels/presentation.xml.rels")]).then(function (r) {
+        var pres = r[0], rels = {}, re = /<Relationship [^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g, m;
+        var re2 = /<Relationship [^>]*Target="([^"]+)"[^>]*Id="([^"]+)"/g;
+        while ((m = re.exec(r[1]))) rels[m[1]] = m[2]; while ((m = re2.exec(r[1]))) rels[m[2]] = m[1];
+        var sw = +(/<p:sldSz[^>]*cx="(\d+)"/.exec(pres) || [0, 12192000])[1];
+        var ids = [], r3 = /<p:sldId [^>]*r:id="([^"]+)"/g; while ((m = r3.exec(pres))) ids.push(m[1]);
+        var paths = ids.map(function (id) { return "ppt/" + String(rels[id] || "").replace(/^\/?ppt\//, "").replace(/^\.\//, ""); }).filter(function (p) { return zip.file(p); });
+        if (!paths.length) paths = Object.keys(zip.files).filter(function (p) { return /^ppt\/slides\/slide\d+\.xml$/.test(p); }).sort(function (a, b) { return parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10); });
+        return Promise.all(paths.map(function (p) {
+          var relp = p.replace(/slides\/(slide\d+\.xml)$/, "slides/_rels/$1.rels");
+          return Promise.all([txt(p), txt(relp)]).then(function (x) {
+            var xml = x[0], srels = {}, mm, rr = /<Relationship [^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g; while ((mm = rr.exec(x[1]))) srels[mm[1]] = mm[2];
+            var boxes = [], sp = /<p:sp>([\s\S]*?)<\/p:sp>|<p:sp [^>]*>([\s\S]*?)<\/p:sp>/g;
+            while ((mm = sp.exec(xml))) {
+              var body = mm[1] || mm[2] || "", off = /<a:off x="(-?\d+)" y="(-?\d+)"/.exec(body);
+              var paras = (body.match(/<a:p>[\s\S]*?<\/a:p>|<a:p [\s\S]*?<\/a:p>/g) || []).map(function (pp) { return (pp.match(/<a:t>([^<]*)<\/a:t>|<a:t [^>]*>([^<]*)<\/a:t>/g) || []).map(function (t) { return t.replace(/<[^>]+>/g, ""); }).join(""); })
+                .map(function (l) { return l.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").trim(); }).filter(Boolean);
+              if (paras.length) boxes.push({ y: off ? +off[2] : 0, x: off ? +off[1] : 0, lines: paras });
+            }
+            boxes.sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+            var pics = [], pic = /<p:pic>([\s\S]*?)<\/p:pic>/g;
+            while ((mm = pic.exec(xml))) { var emb = /r:embed="([^"]+)"/.exec(mm[1]), ext = /<a:ext cx="(\d+)"/.exec(mm[1]); if (emb && ext && +ext[1] >= sw * 0.3 && srels[emb[1]]) pics.push("ppt/" + srels[emb[1]].replace(/^\.\.\//, "")); }
+            return { lines: [].concat.apply([], boxes.map(function (b) { return b.lines; })), pics: pics };
+          });
+        })).then(function (slides) {
+          var tn = titleAndNumber(fileName), title = tn[0], number = tn[1];
+          if (slides.length && slides[0].lines.length <= 2 && slides[0].lines.some(function (l) { return key(l).indexOf(key(title)) >= 0 || key(title).indexOf(key(l)) >= 0; })) slides = slides.slice(1);
+          var picPaths = [].concat.apply([], slides.map(function (s) { return s.pics; }));
+          return Promise.all(picPaths.map(function (pp) { var f = zip.file(pp); if (!f) return null; var ext = (pp.split(".").pop() || "png").toLowerCase(); return f.async("base64").then(function (b) { return "data:image/" + (ext === "jpg" ? "jpeg" : ext) + ";base64," + b; }); })).then(function (imgs) {
+            var meta = { keep_slides: true, rights: "own", imported_from: fileName }; if (number) meta.number = number;
+            imgs = imgs.filter(Boolean); if (imgs.length) meta.images = imgs;
+            return { title: title, lyrics: slides.filter(function (s) { return s.lines.length; }).map(function (s) { return s.lines.join("\n"); }).join("\n\n"), order: "", meta: meta };
+          });
+        });
+      });
+    });
+  }
+
+  /* ── 6. 주일 예배 ── */
+  var KINDS = { text: "글 화면", song: "찬양", scripture: "성경 봉독", kyodok: "교독", sermon: "설교", announce: "광고", blank: "빈 화면" };
+  function defaultService(day) {
+    return { name: "주일 예배", day: day || "", church: "", parts: [["text", "예배로의 부름"], ["song", "경배와 찬양"], ["text", "신앙고백"], ["text", "대표기도"], ["scripture", "성경 봉독"], ["sermon", "말씀"], ["song", "헌금 찬양"], ["announce", "교회 소식"], ["text", "축도"]]
+      .map(function (p) { return { kind: p[0], heading: p[1], detail: "", body: "", songs: [] }; }) };
+  }
+  function blocks(text) { return String(text || "").trim().split(/\n\s*\n/).map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split("\n"); }); }
+  function scriptureScreens(ref, body, bible) {
+    if (String(body || "").trim()) return blocks(body);
+    if (String(ref || "").trim()) {
+      var cmd = "/" + ref.trim().replace(/^\//, "").replace(/ /g, ""), ex = expandCommand(cmd, bible, {});
+      if (ex.trim() !== cmd) return ex.split("\n").slice(1).map(function (l) { return [l.replace(/^\[|\]$/g, "").trim()]; });
+    }
+    return [];
+  }
+  function kyodokScreens(num, body, kyodok) {
+    if (String(body || "").trim()) return blocks(body);
+    var m = /\d+/.exec(num || ""); if (!m) return [];
+    var es = (kyodok || {})[m[0] + "번"] || (kyodok || {})["교독" + m[0] + "번"] || [], out = [];
+    for (var i = 0; i < es.length; i++) { var sc = [es[i].role.trim() + ": " + es[i].text.trim()]; if (es[i].role.trim() === "인도자" && i + 1 < es.length && es[i + 1].role.trim() === "회중") { i++; sc.push("회중: " + es[i].text.trim()); } out.push(sc); }
+    return out;
+  }
+  function sermonScreens(text) {
+    var out = [];
+    parseSlides(text).forEach(function (s) {
+      if (["message", "bible", "kyodok"].indexOf(s.kind) < 0) return;
+      var ls = s.text.split("\n").map(function (l) { return l.replace(/^\s*(?:\d+(?:-\d+)?\.\s*|인도자\s*:\s*|회중\s*:\s*|다같이\s*:\s*)/, "").trim(); }).filter(Boolean);
+      if (ls.length) out.push([s.title, ls]);
+    });
+    return out;
+  }
+  function serviceItems(svc, findSong, bible, kyodok, per, sermonText, scores) {
+    var items = [{ kind: "title", title: svc.name || "주일 예배", subtitle: [svc.church, svc.day].filter(Boolean).join(" · ") }];
+    (svc.parts || []).forEach(function (p) {
+      var h = p.heading || KINDS[p.kind] || "";
+      if (p.kind === "blank") items.push({ kind: "blank" });
+      else if (p.kind === "text") { var sc = blocks(p.body); if (p.detail || !sc.length) items.push({ kind: "title", title: h, subtitle: p.detail }); sc.forEach(function (x) { items.push({ kind: "text", lines: x, caption: h }); }); }
+      else if (p.kind === "song") {
+        if (!(p.songs || []).length) items.push({ kind: "title", title: h, subtitle: p.detail });
+        (p.songs || []).forEach(function (t) {
+          var song = findSong(t); if (!song) throw new Error('"' + h + '"의 "' + t + '" 곡을 찬양 목록에서 찾지 못했어요.');
+          items.push({ kind: "title", title: song.title, subtitle: (song.meta || {}).number ? song.meta.number + "장" : h });
+          var imgs = (song.meta || {}).images || [];
+          if (scores && imgs.length) { imgs.forEach(function (im) { items.push({ kind: "image", image: im }); }); return; }
+          var sl = songSlides(song, per); if (!sl.length && imgs.length) imgs.forEach(function (im) { items.push({ kind: "image", image: im }); });
+          sl.forEach(function (x) { items.push({ kind: "lyrics", lines: x.lines, caption: song.title }); });
+        });
+      }
+      else if (p.kind === "scripture") {
+        var ss = scriptureScreens(p.detail, p.body, bible); items.push({ kind: "title", title: h, subtitle: p.detail });
+        if (!ss.length && p.detail) throw new Error('"' + p.detail + '" 본문이 없어요. 본문을 직접 붙여 넣거나 성경 데이터를 넣어 주세요.');
+        ss.forEach(function (x) { items.push({ kind: "text", lines: x, caption: p.detail }); });
+      }
+      else if (p.kind === "kyodok") {
+        var ks = kyodokScreens(p.detail, p.body, kyodok), t2 = p.detail && /^\d+$/.test(p.detail.trim()) ? "교독문 " + p.detail.trim() : (p.detail || h);
+        items.push({ kind: "title", title: h, subtitle: t2 }); ks.forEach(function (x) { items.push({ kind: "text", lines: x, caption: t2 }); });
+      }
+      else if (p.kind === "sermon") {
+        items.push({ kind: "title", title: p.detail || h, subtitle: p.detail ? h : "" });
+        sermonScreens(sermonText != null ? sermonText : (p.body || "")).forEach(function (x) { items.push({ kind: "text", lines: x[1], caption: x[0] || p.detail }); });
+      }
+      else if (p.kind === "announce") { items.push({ kind: "title", title: h }); blocks(p.body).forEach(function (x) { items.push({ kind: "text", lines: x, caption: h }); }); }
+    });
+    return items;
+  }
+
+  root.Manna = { HEADER: HEADER, parseSlides: parseSlides, expandCommand: expandCommand, convertCommand: convertCommand, commandExpansions: commandExpansions, seasonFor: seasonFor, easter: easter, adventStart: adventStart, thanksgiving: thanksgiving,
+    THEMES: THEMES, theme: theme, fittedSize: fittedSize, textPages: textPages, sermonThemeItems: sermonThemeItems, exportThemed: exportThemed, exportChurch: exportChurch, cleanLines: cleanLines,
+    normalizeLabel: normalizeLabel, parseLyrics: parseLyrics, orderedSections: orderedSections, splitLines: splitLines, songSlides: songSlides, parseNumber: parseNumber, titleAndNumber: titleAndNumber, searchSongs: searchSongs, songsToItems: songsToItems, importSongPptx: importSongPptx,
+    KINDS: KINDS, defaultService: defaultService, blocks: blocks, scriptureScreens: scriptureScreens, kyodokScreens: kyodokScreens, sermonScreens: sermonScreens, serviceItems: serviceItems };
+  if (typeof module !== "undefined") module.exports = root.Manna;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* 설교 PPT: SermonTool v2 ppt_export.py를 그대로 옮김.
+   교회 PPT 템플릿(.pptx)의 레이아웃에 글자를 채워 넣어요(빈 화면·원고=7번째, 성경=2번째, 교독문=4번째, 핵심 문장=6번째 레이아웃).
+   템플릿이 없으면 흰 바탕에 글상자를 놓아요(SermonTool의 템플릿 없을 때와 같음). */
+(function (root) {
+  var M = root.Manna || (typeof require !== "undefined" ? require("./manna.js") : null);
+  var EMU = 914400, NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  var CT_SLIDE = "application/vnd.openxmlformats-officedocument.presentationml.slide+xml";
+  var T_SLIDE = NS_REL + "/slide", T_LAYOUT = NS_REL + "/slideLayout";
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
+  function attr(tag, name) { var m = new RegExp("\\s" + name + "=\"([^\"]*)\"").exec(tag); return m ? m[1] : null; }
+  function relsOf(xml) { var out = {}, re = /<Relationship\b[^>]*>/g, m; while ((m = re.exec(xml))) out[attr(m[0], "Id")] = { type: attr(m[0], "Type"), target: attr(m[0], "Target") }; return out; }
+  function resolve(base, target) { var parts = base.split("/"); parts.pop(); target.split("/").forEach(function (p) { if (p === "..") parts.pop(); else if (p !== ".") parts.push(p); }); return parts.join("/"); }
+  function relsPath(p) { var i = p.lastIndexOf("/"); return p.slice(0, i) + "/_rels/" + p.slice(i + 1) + ".rels"; }
+
+  /* 레이아웃 안의 자리(placeholder) 목록 */
+  function placeholders(layoutXml) {
+    var list = [], re = /<p:sp>[\s\S]*?<\/p:sp>/g, m;
+    while ((m = re.exec(layoutXml))) {
+      var ph = /<p:ph\b[^>]*\/?>/.exec(m[0]); if (!ph) continue;
+      var type = attr(ph[0], "type") || "obj", idx = +(attr(ph[0], "idx") || 0), name = (/<p:cNvPr\b[^>]*name="([^"]*)"/.exec(m[0]) || [])[1] || "";
+      if (type === "dt" || type === "ftr" || type === "sldNum") continue;   // python-pptx도 날짜·바닥글·번호는 안 옮겨요
+      list.push({ type: type, idx: idx, orient: attr(ph[0], "orient"), sz: attr(ph[0], "sz"), name: name });
+    }
+    return list;
+  }
+
+  /* 글상자 안 글: pieces = [{text, fmt}] (fmt: b,i,u,color,size — 원고에서 직접 준 서식만) */
+  function paragraphsXml(pieces, emphasis, sizes, fallback) {
+    var paras = [[]];
+    pieces.forEach(function (pc) {
+      String(pc.text).split("\n").forEach(function (part, i) {
+        if (i) paras.push([]);
+        if (!part) return;
+        var f = pc.fmt || {}, a = ' lang="ko-KR" altLang="en-US" dirty="0"', kids = "";
+        if (emphasis) {
+          if (f.b != null) a += ' b="' + (f.b ? 1 : 0) + '"';
+          if (f.i != null) a += ' i="' + (f.i ? 1 : 0) + '"';
+          if (f.u != null) a += ' u="' + (f.u ? "sng" : "none") + '"';
+          if (f.color) kids = '<a:solidFill><a:srgbClr val="' + f.color.replace("#", "").toUpperCase() + '"/></a:solidFill>';
+        }
+        if (sizes && f.size > 0) a += ' sz="' + Math.round(f.size * 100) + '"';
+        paras[paras.length - 1].push("<a:r><a:rPr" + a + (kids ? ">" + kids + "</a:rPr>" : "/>") + "<a:t>" + esc(part) + "</a:t></a:r>");
+      });
+    });
+    var ppr = fallback ? '<a:pPr algn="ctr"><a:defRPr sz="3200"/></a:pPr>' : "";
+    return paras.map(function (rs) { return "<a:p>" + ppr + rs.join("") + "</a:p>"; }).join("");
+  }
+  function txBody(inner) { return '<p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>' + (inner || "<a:p/>") + "</p:txBody>"; }
+  function phSp(id, ph, body) {
+    var a = (ph.type !== "obj" ? ' type="' + ph.type + '"' : "") + (ph.orient ? ' orient="' + ph.orient + '"' : "") + (ph.sz ? ' sz="' + ph.sz + '"' : "") + (ph.idx ? ' idx="' + ph.idx + '"' : "");
+    return '<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="' + esc(ph.name || ("Placeholder " + (id - 1))) + '"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph' + a + "/></p:nvPr></p:nvSpPr><p:spPr/>" +
+      (body || '<p:txBody><a:bodyPr/><a:lstStyle/><a:p/></p:txBody>') + "</p:sp>";
+  }
+  function boxSp(id, x, y, w, h, body) {
+    return '<p:sp><p:nvSpPr><p:cNvPr id="' + id + '" name="TextBox ' + (id - 1) + '"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="' + Math.round(x) + '" y="' + Math.round(y) + '"/><a:ext cx="' + Math.round(w) + '" cy="' + Math.round(h) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>' +
+      body + "</p:sp>";
+  }
+  function slideXml(sps) {
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="' + NS_REL + '" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>' +
+      sps.join("") + '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
+  }
+
+  /* source: 원고 글(평문), runs(a,b): 그 범위의 [{text, fmt}] ('\n' 포함). 반환: Promise<{blob|buffer, count}> */
+  function exportSermon(source, runs, opt) {
+    opt = opt || {};
+    var Z = opt.JSZip || root.JSZip, slides = M.parseSlides(source);
+    if (!slides.length) return Promise.reject(new Error("원고를 먼저 작성해 주세요."));
+    var custom = !!opt.template;
+    var base = custom ? Promise.resolve(opt.template) : blankDeck(opt);
+    return base.then(function (buf) { return Z.loadAsync(buf); }).then(function (zip) {
+      var read = function (p) { var f = zip.file(p); return f ? f.async("string") : Promise.resolve(""); };
+      return Promise.all([read("ppt/presentation.xml"), read("ppt/_rels/presentation.xml.rels"), read("[Content_Types].xml")]).then(function (r) {
+        var pres = r[0], prels = r[1], ct = r[2], rels = relsOf(prels);
+        var size = /<p:sldSz\b[^>]*>/.exec(pres), SW = +attr(size[0], "cx"), SH = +attr(size[0], "cy");
+        var masterRid = attr(/<p:sldMasterId\b[^>]*>/.exec(pres)[0], "r:id"), masterPath = resolve("ppt/presentation.xml", rels[masterRid].target);
+        // 있던 슬라이드는 모두 빼요
+        var oldSlides = [];
+        Object.keys(rels).forEach(function (id) { if (rels[id].type === T_SLIDE) { oldSlides.push(resolve("ppt/presentation.xml", rels[id].target)); prels = prels.replace(new RegExp('<Relationship\\b[^>]*Id="' + id + '"[^>]*/>'), ""); delete rels[id]; } });
+        oldSlides.forEach(function (p) { zip.remove(p); zip.remove(relsPath(p)); ct = ct.replace(new RegExp('<Override PartName="/' + p.replace(/[.]/g, "\\.") + '"[^>]*/>'), ""); });
+        pres = pres.replace(/<p:sldIdLst>[\s\S]*?<\/p:sldIdLst>|<p:sldIdLst\/>/, "");
+        return Promise.all([read(masterPath), read(relsPath(masterPath))]).then(function (mr) {
+          var mrels = relsOf(mr[1]), layoutPaths = [], re = /<p:sldLayoutId\b[^>]*>/g, m;
+          while ((m = re.exec(mr[0]))) layoutPaths.push(resolve(masterPath, mrels[attr(m[0], "r:id")].target));
+          return Promise.all(layoutPaths.map(read)).then(function (layouts) {
+            var PH = layouts.map(placeholders), nextRid = 1, ids = [], sldId = 256;
+            Object.keys(rels).forEach(function (id) { var n = +id.replace(/\D/g, ""); if (n >= nextRid) nextRid = n + 1; });
+            slides.forEach(function (model, n) {
+              var index = { blank: 6, manuscript: 6, bible: 1, kyodok: 3, message: 5 }[model.kind];
+              if (!custom || index >= layouts.length) index = layouts.length > 6 ? 6 : 0;
+              var phs = PH[index], shapes = [], used = {}, id = 2, filled = {};
+              function target(pid, top, height) {
+                for (var i = 0; i < phs.length; i++) if (phs[i].idx === pid && phs[i].type !== "pic") return { ph: i, fallback: false };
+                return { box: [0.8 * EMU, top * EMU, SW - 1.6 * EMU, height * EMU], fallback: true };
+              }
+              function titleIndex() { for (var i = 0; i < phs.length; i++) if (phs[i].type === "title" || phs[i].type === "ctrTitle") return i; return -1; }
+              function put(t, inner) { if (t.box) shapes.push({ box: t.box, body: inner }); else filled[t.ph] = inner; }
+              var extra = [];
+              if (model.kind !== "blank" && model.kind !== "manuscript") {
+                var ti = titleIndex(); if (ti >= 0) filled[ti] = model.title ? paragraphsXml([{ text: model.title }], false, false, false) : null;
+                var start = model.start + 1, end = model.end - 1, raw = source.slice(start, end);
+                start += raw.length - raw.replace(/^\s+/, "").length; end -= raw.length - raw.replace(/\s+$/, "").length;
+                if (model.kind === "message") {
+                  var tm = ti >= 0 ? { ph: ti, fallback: false } : target(0, 1.5, 4.8);
+                  put(tm, paragraphsXml(runs(start, end), opt.emphasis !== false, !!opt.sizes, tm.fallback));
+                } else if (model.kind === "bible") {
+                  // 절 번호만 빼고, 본문 속 다른 숫자는 그대로
+                  var pieces = [], last = start, seg = source.slice(start, end), r2 = /(^|\s)(\d+\.\s*)/g, mm;
+                  while ((mm = r2.exec(seg))) { var a = start + mm.index + mm[1].length; pieces = pieces.concat(runs(last, a)); last = a + mm[2].length; }
+                  pieces = pieces.concat(runs(last, end));
+                  var tb = target(1, 1.5, 4.8); put(tb, paragraphsXml(pieces, opt.emphasis !== false, !!opt.sizes, tb.fallback));
+                } else {
+                  var groups = { 1: [], 2: [] }, offset = start, body = source.slice(start, end), all = body.indexOf("다같이") >= 0;
+                  (body.match(/[^\n]*\n|[^\n]+$/g) || []).forEach(function (line, li) {
+                    var lm = /^\s*(인도자|회중|다같이)\s*:\s*/.exec(line);
+                    var g = all || line.indexOf("회중") >= 0 || (!lm && li > 0 && line.indexOf("인도자") < 0) ? 2 : 1;
+                    var a = offset + (lm ? lm[0].length : 0), b = offset + line.replace(/\n$/, "").length;
+                    if (groups[g].length) groups[g].push({ text: "\n" });
+                    groups[g] = groups[g].concat(runs(a, b));
+                    offset += line.length;
+                  });
+                  [1, 2].forEach(function (g) { if (groups[g].length) { var tk = target(g, g === 1 ? 1.3 : 3.9, 2.3); put(tk, paragraphsXml(groups[g], opt.emphasis !== false, !!opt.sizes, tk.fallback)); } });
+                }
+                if (!custom && model.title) extra.push({ box: [0.8 * EMU, 0.3 * EMU, SW - 1.6 * EMU, 0.8 * EMU], body: '<a:p><a:pPr><a:defRPr sz="2400"/></a:pPr><a:r><a:rPr lang="ko-KR" altLang="en-US" dirty="0"/><a:t>' + esc(model.title) + "</a:t></a:r></a:p>" });
+              }
+              var sps = phs.map(function (ph, i) { return phSp(id++, ph, filled[i] ? txBody(filled[i]) : null); });
+              shapes.concat(extra).forEach(function (s) { sps.push(boxSp(id++, s.box[0], s.box[1], s.box[2], s.box[3], txBody(s.body))); });
+              var path = "ppt/slides/slide" + (n + 1) + ".xml", rid = "rId" + (nextRid++);
+              zip.file(path, slideXml(sps));
+              zip.file(relsPath(path), '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + T_LAYOUT + '" Target="../slideLayouts/' + layoutPaths[index].split("/").pop() + '"/></Relationships>');
+              prels = prels.replace("</Relationships>", '<Relationship Id="' + rid + '" Type="' + T_SLIDE + '" Target="slides/slide' + (n + 1) + '.xml"/></Relationships>');
+              ct = ct.replace("</Types>", '<Override PartName="/' + path + '" ContentType="' + CT_SLIDE + '"/></Types>');
+              ids.push('<p:sldId id="' + (sldId++) + '" r:id="' + rid + '"/>');
+            });
+            var list = "<p:sldIdLst>" + ids.join("") + "</p:sldIdLst>";
+            var after = /<\/p:handoutMasterIdLst>|<\/p:notesMasterIdLst>|<\/p:sldMasterIdLst>/;
+            var pos = -1, tags = ["</p:handoutMasterIdLst>", "</p:notesMasterIdLst>", "</p:sldMasterIdLst>"];
+            for (var i = 0; i < tags.length && pos < 0; i++) { var k = pres.indexOf(tags[i]); if (k >= 0) pos = k + tags[i].length; }
+            if (pos < 0 && after) pos = pres.indexOf("<p:sldSz");
+            pres = pres.slice(0, pos) + list + pres.slice(pos);
+            zip.file("ppt/presentation.xml", pres); zip.file("ppt/_rels/presentation.xml.rels", prels); zip.file("[Content_Types].xml", ct);
+            return zip.generateAsync({ type: opt.type || "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }).then(function (out) { return { file: out, count: slides.length }; });
+          });
+        });
+      });
+    });
+  }
+  /* 템플릿이 없을 때: 흰 16:9 빈 PPT (SermonTool은 python-pptx 기본 틀을 16:9로 씀) */
+  function blankDeck(opt) {
+    var Lib = opt.PptxGenJS || root.PptxGenJS, P = new Lib();
+    P.defineLayout({ name: "W16", width: 13.333333, height: 7.5 }); P.layout = "W16"; P.addSlide();
+    return P.write({ outputType: opt.type === "nodebuffer" ? "nodebuffer" : "arraybuffer" });
+  }
+  var api = { exportSermon: exportSermon, placeholders: placeholders };
+  root.MannaTpl = api;
+  if (typeof module !== "undefined") module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* 설교 PPT 탭: SermonTool v2(main.py · cards.py · richtext.py · merge.py · indicators.py)를 그대로 옮김.
+   다른 점은 성경·교독문 자료를 처음 한 번 ⚙ 설정에서 불러온다는 것뿐이에요. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var MARKER = "<!-- SermonTool rich manuscript v2 -->";
+  var HEADER = /^(?:[가-힣\d]+\s*\d+:\d+(?:[,\-\d\s:]+)?|교독\s*\d+번)$/;
+  var COLORS = { message: "#fff1a8", bible: "#ffe2df", kyodok: "#dcecff", blank: "#e5e9ef" };
+  var ACCENTS = { message: "#a06b00", bible: "#c44d47", kyodok: "#356cba", blank: "#68788e", manuscript: "#68788e" };
+  var LABELS = { manuscript: "원고 · 빈 화면", blank: "빈 화면", message: "핵심 문장", bible: "성경 본문", kyodok: "교독문" };
+  var REC_KEY = "manna.sermon.recovery", CFG_KEY = "manna.sermon.cfg", OLD_KEY = "manna.sermon.v1";
+  var BLOCKS = { P: 1, DIV: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, LI: 1, UL: 1, OL: 1, BLOCKQUOTE: 1, TABLE: 1, TR: 1, TD: 1, TH: 1, PRE: 1, SECTION: 1, ARTICLE: 1 };
+  var ed = null, titleIn = null, list = null, statusEl = null, countEl = null, models = [], cards = [], selected = {}, lastClicked = -1;
+  var modified = false, fileHandle = null, fileName = "", diskContent = null, origin = "editor", cardFocus = null, pendingRebuild = false;
+  var cfg = (function () { try { return Object.assign({ emphasis: true, sizes: false }, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) { return { emphasis: true, sizes: false }; } })();
+  function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) { } }
+  function A() { return window.MannaApp || {}; }
+  function el() { return A().el.apply(null, arguments); }
+  function btn(text, fn, cls, title) { return el("button", { type: "button", cls: "b sm " + (cls || ""), text: text, title: title || null, on: { click: fn } }); }
+  function status(t) { if (statusEl) statusEl.textContent = t; }
+  function bible() { return window.MANNA_BIBLE || {}; }
+  function kyodok() { return window.MANNA_KYODOK || {}; }
+
+  /* ── 원고 ↔ 평문 위치 ── */
+  function blocks() { return Array.prototype.filter.call(ed.children, function (n) { return n.nodeType === 1; }); }
+  function textOf(b) { return b.textContent.replace(/\u00a0/g, " "); }
+  function plain() { return blocks().map(textOf).join("\n"); }
+  function texts(b) { var w = document.createTreeWalker(b, 4), out = [], n; while ((n = w.nextNode())) out.push(n); return out; }
+  function locate(off) {
+    var bs = blocks(), pos = 0;
+    for (var i = 0; i < bs.length; i++) {
+      var len = textOf(bs[i]).length;
+      if (off <= pos + len || i === bs.length - 1) {
+        var k = Math.max(0, Math.min(len, off - pos)), ts = texts(bs[i]);
+        for (var j = 0; j < ts.length; j++) { if (k <= ts[j].data.length) return { node: ts[j], offset: k }; k -= ts[j].data.length; }
+        return { node: bs[i], offset: bs[i].childNodes.length && bs[i].lastChild.nodeName === "BR" ? bs[i].childNodes.length - 1 : bs[i].childNodes.length };
+      }
+      pos += len + 1;
+    }
+    return { node: ed, offset: 0 };
+  }
+  function rangeOf(a, b) { var r = document.createRange(), x = locate(a), y = locate(b); r.setStart(x.node, x.offset); r.setEnd(y.node, y.offset); return r; }
+  function blockOf(n) { while (n && n.parentNode !== ed) n = n.parentNode; return n; }
+  function offsetOf(node, off) {
+    var bs = blocks(), b, pos = 0;
+    if (node === ed) { b = bs[Math.min(off, bs.length - 1)]; off = 0; node = b; if (!b) return 0; }
+    else b = blockOf(node);
+    for (var i = 0; i < bs.length && bs[i] !== b; i++) pos += textOf(bs[i]).length + 1;
+    var r = document.createRange(); r.setStart(b, 0);
+    try { r.setEnd(node, off); } catch (e) { return pos; }
+    return pos + r.toString().length;
+  }
+  function sel() {
+    var s = window.getSelection(); if (!s || !s.rangeCount) return null;
+    var r = s.getRangeAt(0); if (!ed.contains(r.startContainer) || !ed.contains(r.endContainer)) return null;
+    var a = offsetOf(r.startContainer, r.startOffset), b = offsetOf(r.endContainer, r.endOffset);
+    return { start: Math.min(a, b), end: Math.max(a, b), has: a !== b };
+  }
+  function select(a, b) { var s = window.getSelection(), r = rangeOf(a, b == null ? a : b); s.removeAllRanges(); s.addRange(r); }
+
+  /* ── 서식: 원고에서 직접 준 것만 읽어요 (Qt의 hasProperty와 같음) ── */
+  function toHex(c) { if (!c) return null; if (c[0] === "#") return c.length === 4 ? "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c.toLowerCase(); var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); return m ? "#" + [m[1], m[2], m[3]].map(function (x) { return (+x).toString(16).padStart(2, "0"); }).join("") : null; }
+  function pt(v) { if (!v) return null; var m = /([\d.]+)(pt|px)?/.exec(v); if (!m) return null; return m[2] === "px" ? +m[1] * 0.75 : +m[1]; }
+  function fmtOf(node, stop) {
+    var f = { b: null, i: null, u: null, color: null, size: null, ls: null };
+    for (var e = node.parentNode; e && e !== stop && e !== ed; e = e.parentNode) {
+      if (e.nodeType !== 1) continue;
+      var st = e.style || {}, tag = e.nodeName;
+      if (f.b === null) { if (tag === "B" || tag === "STRONG") f.b = true; else if (st.fontWeight) f.b = st.fontWeight === "bold" || +st.fontWeight >= 600; }
+      if (f.i === null) { if (tag === "I" || tag === "EM") f.i = true; else if (st.fontStyle) f.i = st.fontStyle === "italic"; }
+      if (f.u === null) { var td = st.textDecorationLine || st.textDecoration || ""; if (tag === "U") f.u = true; else if (td) f.u = td.indexOf("underline") >= 0; }
+      if (f.color === null) { var c = st.color || (tag === "FONT" && e.getAttribute("color")); if (c) f.color = toHex(c); }
+      if (f.size === null && st.fontSize) f.size = pt(st.fontSize);
+      if (f.ls === null && st.letterSpacing) f.ls = Math.floor((parseFloat(st.letterSpacing) || 0) * 64 + 1e-6) / 64;
+    }
+    return f;
+  }
+  function same(a, b) { return a.b === b.b && a.i === b.i && a.u === b.u && a.color === b.color && a.size === b.size && a.ls === b.ls; }
+  /* 범위 [a,b)의 [{text, fmt}] ('\n'은 문단 경계) */
+  function runs(a, b) {
+    var bs = blocks(), pos = 0, out = [];
+    bs.forEach(function (blk, bi) {
+      var len = textOf(blk).length, s0 = pos, e0 = pos + len;
+      if (e0 >= a && s0 <= b) {
+        var p = s0;
+        texts(blk).forEach(function (t) {
+          var x = Math.max(a, p), y = Math.min(b, p + t.data.length);
+          if (x < y) { var piece = t.data.slice(x - p, y - p).replace(/\u00a0/g, " "), f = fmtOf(t, blk), last = out[out.length - 1]; if (last && last.text !== "\n" && same(last.fmt, f)) last.text += piece; else out.push({ text: piece, fmt: f }); }
+          p += t.data.length;
+        });
+        if (bi < bs.length - 1 && a <= e0 && e0 < b) out.push({ text: "\n", fmt: {} });
+      }
+      pos = e0 + 1;
+    });
+    return out;
+  }
+
+  /* ── HTML → 줄 (붙여넣기, 원고 불러오기): 허락한 서식만 남겨요 ── */
+  var KEEP = ["fontSize", "color", "fontWeight", "fontStyle", "textDecorationLine", "letterSpacing"];
+  function htmlToLines(root) {
+    var lines = [], cur = null;
+    function open(lh) { cur = { nodes: [], lh: lh || null }; lines.push(cur); }
+    function styleOf(e, st) {
+      var o = Object.assign({}, st), s = e.style || {};
+      if (e.nodeName === "B" || e.nodeName === "STRONG") o.fontWeight = "700";
+      if (e.nodeName === "I" || e.nodeName === "EM") o.fontStyle = "italic";
+      if (e.nodeName === "U") o.textDecorationLine = "underline";
+      if (e.nodeName === "FONT" && e.getAttribute("color")) o.color = e.getAttribute("color");
+      KEEP.forEach(function (k) { var v = s[k] || (k === "textDecorationLine" ? s.textDecoration : ""); if (v) o[k] = v; });
+      if (o.fontWeight && !(o.fontWeight === "bold" || +o.fontWeight >= 600)) delete o.fontWeight;
+      if (o.fontStyle && o.fontStyle !== "italic") delete o.fontStyle;
+      if (o.textDecorationLine && o.textDecorationLine.indexOf("underline") < 0) delete o.textDecorationLine;
+      return o;
+    }
+    function span(text, st) {
+      var keys = Object.keys(st); if (!keys.length) return document.createTextNode(text);
+      var s = document.createElement("span"); keys.forEach(function (k) { s.style[k] = st[k]; }); s.textContent = text; return s;
+    }
+    function walk(n, st) {
+      if (n.nodeType === 3) { var t = n.data.replace(/\r?\n/g, " "); if (!t) return; if (!/\S/.test(t) && (!cur || cur.closed)) return; if (!cur || cur.closed || cur.brk) open(cur && !cur.closed ? cur.lh : null); cur.nodes.push(span(t, st)); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.nodeName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "HEAD" || tag === "TITLE" || tag === "META") return;
+      if (tag === "MARK" && n.getAttribute("data-sermon-ppt") != null) { Array.prototype.forEach.call(n.childNodes, function (c) { walk(c, st); }); return; }
+      if (tag === "BR") { if (!cur || cur.closed || cur.brk) open(cur && !cur.closed ? cur.lh : null); cur.brk = true; return; }
+      var block = BLOCKS[tag], lh = null;
+      if (block) {
+        var m = /line-height:\s*([\d.]+)%/.exec(n.getAttribute("style") || ""); lh = m ? m[1] + "%" : null;
+        if (cur && !cur.closed && !cur.nodes.length && !cur.brk) { if (lh) cur.lh = lh; } else open(lh);
+      }
+      var st2 = styleOf(n, st);
+      Array.prototype.forEach.call(n.childNodes, function (c) { walk(c, st2); });
+      if (block && cur) cur.closed = true;
+    }
+    Array.prototype.forEach.call(root.childNodes, function (c) { walk(c, {}); });
+    if (!lines.length) open();
+    return lines;
+  }
+  function linesToDom(lines) {
+    var f = document.createDocumentFragment();
+    lines.forEach(function (l) { var p = document.createElement("p"); if (l.lh) p.style.lineHeight = l.lh; l.nodes.forEach(function (n) { p.appendChild(n); }); if (!p.childNodes.length) p.appendChild(document.createElement("br")); f.appendChild(p); });
+    return f;
+  }
+  function textLines(t) { return String(t).split("\n").map(function (s) { return { nodes: s ? [document.createTextNode(s)] : [] }; }); }
+  function setHTML(html) { var d = document.createElement("div"); d.innerHTML = html; ed.innerHTML = ""; ed.appendChild(linesToDom(htmlToLines(d))); }
+  function setPlain(t) { ed.innerHTML = ""; ed.appendChild(linesToDom(textLines(t))); }
+  /* 크롬이 만든 어긋난 모양(문단 안 문단, 글 사이 <br>)을 바로잡아요 */
+  function normalize() {
+    var bad = Array.prototype.some.call(ed.childNodes, function (n) { return n.nodeType === 3 ? !!n.data.trim() : n.nodeType === 1 && !BLOCKS[n.nodeName]; });
+    if (!bad) bad = blocks().some(function (b) { return b.querySelector("p,div,li,h1,h2,h3,table") || (b.querySelector("br") && (b.textContent.length || b.querySelectorAll("br").length > 1)); });
+    if (!bad) return;
+    var s = document.activeElement === ed ? sel() : null, d = document.createElement("div");
+    d.innerHTML = ed.innerHTML; ed.innerHTML = ""; ed.appendChild(linesToDom(htmlToLines(d)));
+    if (s) select(s.start, s.end);
+  }
+  function clean(b) {
+    Array.prototype.slice.call(b.querySelectorAll("span,b,i,u,strong,em,font")).forEach(function (e) { if (!e.textContent.length) e.remove(); });
+    if (b.textContent.length) Array.prototype.forEach.call(b.querySelectorAll("br"), function (x) { x.remove(); });
+    else if (!b.querySelector("br")) { b.innerHTML = ""; b.appendChild(document.createElement("br")); }
+  }
+  /* [a,b)를 lines로 바꿔요. lines[k].nodes는 그 줄에 넣을 것 */
+  function replaceRange(a, b, lines) {
+    if (!blocks().length) setPlain("");
+    var r = rangeOf(a, b), sb = blockOf(r.startContainer === ed ? blocks()[0] : r.startContainer), eb = blockOf(r.endContainer === ed ? blocks()[blocks().length - 1] : r.endContainer);
+    r.deleteContents();
+    if (sb !== eb && eb && eb.parentNode) { while (eb.firstChild) sb.appendChild(eb.firstChild); eb.remove(); }
+    var tr = document.createRange(); tr.setStart(r.startContainer, r.startOffset); tr.setEnd(sb, sb.childNodes.length);
+    var tail = tr.extractContents(), lastBlock = sb;
+    Array.prototype.slice.call(sb.querySelectorAll("br")).forEach(function (x) { x.remove(); });
+    lines.forEach(function (l, i) {
+      if (i) { var p = document.createElement("p"); if (sb.style.lineHeight) p.style.lineHeight = sb.style.lineHeight; lastBlock.parentNode.insertBefore(p, lastBlock.nextSibling); lastBlock = p; }
+      l.nodes.forEach(function (n) { lastBlock.appendChild(n); });
+    });
+    lastBlock.appendChild(tail);
+    var k = sb; while (k) { clean(k); if (k === lastBlock) break; k = k.nextSibling; }
+  }
+  function replaceText(a, b, t) { replaceRange(a, b, textLines(t)); }
+  function cloneLines(a, b) {
+    var bs = blocks(), pos = 0, out = [];
+    bs.forEach(function (blk) {
+      var len = textOf(blk).length, s0 = pos, e0 = pos + len;
+      if (e0 >= a && s0 <= b && !(s0 === b && a !== b && out.length)) {
+        var r = rangeOf(Math.max(a, s0), Math.min(b, e0)), frag = r.cloneContents(), d = document.createElement("div"); d.appendChild(frag);
+        var ls = htmlToLines(d); out.push({ nodes: ls[0].nodes, lh: blk.style.lineHeight || null });
+      }
+      pos = e0 + 1;
+    });
+    return out.length ? out : [{ nodes: [] }];
+  }
+
+  /* ── 되돌리기 (원고와 카드가 함께) ── */
+  var undo = [], redo = [], lastType = 0;
+  function snap() { var s = document.activeElement === ed ? sel() : null; return { html: ed.innerHTML, sel: s }; }
+  function record() { var s = snap(); if (undo.length && undo[undo.length - 1].html === s.html) return; undo.push(s); if (undo.length > 200) undo.shift(); redo = []; }
+  function typing() { var now = Date.now(); if (now - lastType > 800) record(); lastType = now; }
+  function restore(s) { ed.innerHTML = s.html; if (s.sel) { ed.focus(); select(s.sel.start, s.sel.end); } touched(); refresh(); }
+  function history(isRedo) {
+    var from = isRedo ? redo : undo, to = isRedo ? undo : redo; if (!from.length) return;
+    var cur = snap(); if (!isRedo && from[from.length - 1].html === cur.html) { from.pop(); if (!from.length) return; }
+    to.push(cur); restore(from.pop());
+  }
+
+  /* ── 형광 표시 (원고 서식은 그대로, 크롬의 Highlight로 겹쳐 보여요) ── */
+  function paint() {
+    if (!window.CSS || !CSS.highlights || typeof Highlight === "undefined") return;
+    var text = plain(), hs = { message: [], bible: [], kyodok: [], blank: [], hb: [], hk: [] };
+    Manna.parseSlides(text).forEach(function (s) { if (s.kind !== "manuscript") hs[s.kind].push(rangeOf(s.start, s.end)); });
+    var pos = 0; text.split("\n").forEach(function (line) { var t = line.trim(); if (t && HEADER.test(t)) hs[t.indexOf("교독") === 0 ? "hk" : "hb"].push(rangeOf(pos, pos + line.length)); pos += line.length + 1; });
+    Object.keys(hs).forEach(function (k) { var H = new Highlight(); hs[k].forEach(function (r) { H.add(r); }); CSS.highlights.set("manna-" + k, H); });
+  }
+
+  /* ── 슬라이드 카드 ── */
+  function sameModels(a, b) { return a.length === b.length && a.every(function (x, i) { return x.kind === b[i].kind && x.start === b[i].start && x.end === b[i].end && x.title === b[i].title && x.text === b[i].text; }); }
+  var refreshTimer = null;
+  function touched() { modified = true; }
+  function changed() { normalize(); touched(); status("수정 중 · Ctrl+S로 원고 저장"); clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 180); }
+  function refresh() {
+    clearTimeout(refreshTimer); if (!ed) return;
+    if (cardFocus) { pendingRebuild = true; paint(); return; }
+    pendingRebuild = false; paint();
+    models = Manna.parseSlides(plain()); list.innerHTML = ""; cards = [];
+    models.forEach(function (m, i) { var c = makeCard(i, m); cards.push(c); list.appendChild(c.el); });
+    Object.keys(selected).forEach(function (k) { if (+k >= models.length) delete selected[k]; });
+    countEl.textContent = "슬라이드 구성  ·  " + models.length + "장";
+    markSel(); follow();
+  }
+  function header(i, m) { return String(i + 1).padStart(2, "0") + "   " + LABELS[m.kind] + (m.title ? " · " + m.title : ""); }
+  function makeCard(i, m) {
+    var t = el("button", { type: "button", cls: "sc-t", text: header(i, m) }); t.style.color = ACCENTS[m.kind];
+    t.addEventListener("click", function (ev) { pick(i, ev); });
+    var x = el("button", { type: "button", cls: "sc-x", text: "×", title: "이 슬라이드 삭제 · Ctrl+Z로 복구" });
+    x.addEventListener("click", function () { deleteIdx([i]); });
+    var body = el("div", { cls: "sc-body" });
+    var c = { el: el("div", { cls: "s-card2" }, [el("div", { cls: "sc-h" }, [t, x]), body]), title: t, body: body, index: i };
+    c.el.style.borderLeftColor = ACCENTS[m.kind];
+    if (m.kind === "manuscript") { body.textContent = "● 원고 영역 · PPT에는 빈 화면으로 표시됩니다."; body.classList.add("ro"); }
+    else {
+      body.contentEditable = "true"; body.setAttribute("data-ph", "글을 입력하면 메시지 슬라이드가 됩니다.");
+      if (m.kind !== "blank") body.appendChild(linesToDom(cloneLines(m.start + 1, m.end - 1)));
+      body.addEventListener("focus", function () { cardFocus = c; origin = "cards"; });
+      body.addEventListener("blur", function () { cardFocus = null; setTimeout(function () { if (pendingRebuild && !cardFocus) refresh(); }, 0); });
+      body.addEventListener("beforeinput", function (ev) { if (ev.inputType === "historyUndo" || ev.inputType === "historyRedo") { ev.preventDefault(); history(ev.inputType === "historyRedo"); } });
+      body.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === "z" || ev.key === "Z" || ev.key === "y")) { ev.preventDefault(); history(ev.key === "y" || ev.shiftKey); } });
+      body.addEventListener("input", function () { cardChanged(c); });
+      body.addEventListener("paste", function (ev) { onPaste(ev, body); cardChanged(c); });
+    }
+    return c;
+  }
+  function cardChanged(c) {
+    var text = plain(); if (!sameModels(Manna.parseSlides(text), models)) { pendingRebuild = true; return; }
+    var m = models[c.index]; if (m.kind === "manuscript") return;
+    typing();
+    var d = document.createElement("div"); d.innerHTML = c.body.innerHTML;
+    var lines = c.body.textContent.length ? htmlToLines(d) : textLines("-");
+    replaceRange(m.start + 1, m.end - 1, lines);
+    touched(); paint();
+    var now = Manna.parseSlides(plain());
+    if (now.length === cards.length) { models = now; cards.forEach(function (w, i) { w.title.textContent = header(i, now[i]); w.title.style.color = ACCENTS[now[i].kind]; w.el.style.borderLeftColor = ACCENTS[now[i].kind]; }); }
+    else { models = now; pendingRebuild = true; }
+    status("카드 수정 내용이 원고에 반영되었습니다 · Ctrl+S로 저장");
+  }
+  function pick(i, ev) {
+    if (ev && (ev.ctrlKey || ev.metaKey)) { if (selected[i]) delete selected[i]; else selected[i] = 1; }
+    else if (ev && ev.shiftKey && lastClicked >= 0) { var a = Math.min(i, lastClicked), b = Math.max(i, lastClicked); for (var k = a; k <= b; k++) selected[k] = 1; }
+    else { selected = {}; selected[i] = 1; }
+    lastClicked = i; markSel();
+    if (!sameModels(Manna.parseSlides(plain()), models)) { refresh(); return; }
+    var m = models[i]; ed.focus(); select(m.start, m.end); origin = "cards";
+    var r = rangeOf(m.start, m.end), rc = r.getBoundingClientRect && r.getBoundingClientRect();
+    if (rc && ed.getBoundingClientRect) { var er = ed.getBoundingClientRect(); if (rc.top < er.top || rc.bottom > er.bottom) ed.scrollTop += rc.top - er.top - 40; }
+  }
+  function markSel() { cards.forEach(function (c, i) { c.el.classList.toggle("sel", !!selected[i]); }); }
+  function follow() {
+    if (document.activeElement !== ed || !cards.length) return;
+    if (!sameModels(Manna.parseSlides(plain()), models)) return;
+    var s = sel(); if (!s) return;
+    var active = -1; models.forEach(function (m, i) { if (m.start <= s.start && s.start < m.end) active = i; });
+    cards.forEach(function (c, i) { c.el.classList.toggle("on", i === active); });
+    if (active >= 0 && cards[active].el.scrollIntoView) cards[active].el.scrollIntoView({ block: "nearest" });
+  }
+  function chosenIdx() { return Object.keys(selected).map(Number).sort(function (a, b) { return a - b; }); }
+
+  /* ── 원고 고치기 (SermonTool 단추) ── */
+  function convertCurrent() {
+    var s = sel(); if (!s || s.has) return false;
+    var text = plain(), ls = text.lastIndexOf("\n", s.start - 1) + 1, le = text.indexOf("\n", s.start); if (le < 0) le = text.length;
+    var line = text.slice(ls, le), reps = Manna.commandExpansions(line, bible(), kyodok());
+    if (!reps.length) { if (/\/(?:교독\s*)?\d+번|\/[가-힣\d]+?\s*\d+:\d+/.test(line) && !Object.keys(bible()).length) status("성경·교독문 자료가 아직 없어요. ⚙ 설정에서 자료 파일을 한 번 넣어 주세요."); return false; }
+    record();
+    var delta = 0; for (var i = reps.length - 1; i >= 0; i--) { replaceText(ls + reps[i][0], ls + reps[i][1], reps[i][2]); delta += reps[i][2].length - (reps[i][1] - reps[i][0]); }
+    select(le + delta); touched(); return true;
+  }
+  function convertAll() {
+    record();
+    var text = plain(), reps = [], pos = 0;
+    text.split("\n").forEach(function (line) { Manna.commandExpansions(line, bible(), kyodok()).forEach(function (r) { reps.push([pos + r[0], pos + r[1], r[2]]); }); pos += line.length + 1; });
+    for (var i = reps.length - 1; i >= 0; i--) replaceText(reps[i][0], reps[i][1], reps[i][2]);
+    var t2 = plain(), re = /==(\[[^\[\]]*\])==/g, m, ms = []; while ((m = re.exec(t2))) ms.push([m.index, m.index + m[0].length]);
+    for (var j = ms.length - 1; j >= 0; j--) { replaceText(ms[j][1] - 2, ms[j][1], ""); replaceText(ms[j][0], ms[j][0] + 2, ""); }
+    touched(); refresh(); status(reps.length + "개 명령어 변환 완료");
+  }
+  function wrapSelection() {
+    var s = origin === "editor" ? sel() : (document.activeElement === ed ? sel() : null);
+    if (!s || !s.has) { status("슬라이드로 만들 문장을 먼저 선택하세요."); return; }
+    var t = plain().slice(s.start, s.end); if (t.indexOf("[") >= 0 || t.indexOf("]") >= 0) { status("대괄호가 없는 문장을 선택하세요."); return; }
+    record(); replaceText(s.end, s.end, "]"); replaceText(s.start, s.start, "["); touched(); refresh();
+  }
+  function addBlank() { record(); var n = plain().length; replaceText(n, n, "\n\n[-]\n"); ed.focus(); select(plain().length); touched(); refresh(); list.scrollTop = list.scrollHeight; }
+  function deleteIdx(idx) {
+    if (!idx.length) return;
+    if (!sameModels(Manna.parseSlides(plain()), models)) { refresh(); return; }
+    record(); idx.slice().sort(function (a, b) { return b - a; }).forEach(function (i) { var m = models[i]; replaceText(m.start, m.end, ""); });
+    selected = {}; touched(); refresh();
+  }
+  function verseRanges(nums) {
+    var g = []; nums.forEach(function (v) { var l = g[g.length - 1]; if (l && v === l[l.length - 1] + 1) l.push(v); else if (!l || v !== l[l.length - 1]) g.push([v]); });
+    return g.map(function (x) { return x.length === 1 ? String(x[0]) : x[0] + "-" + x[x.length - 1]; }).join(",");
+  }
+  function scriptureTitle(slides) {
+    var book = null, chapters = [];
+    slides.forEach(function (s) {
+      var m = /^([가-힣\d]+?)\s*(\d+):/.exec(s.title); if (!m) throw new Error("성경 제목(예: 요3:16)이 있는 절을 선택해 주세요.");
+      if (book !== null && book !== m[1]) throw new Error("다른 성경은 합칠 수 없습니다.");
+      book = m[1];
+      var refs = [], re = /(\d+):([\d,\-]+)/g, r, rest = s.title.slice(m[0].length - 1 - m[2].length), rv = [];
+      while ((r = re.exec(rest))) refs.push(r);
+      if (refs.length === 1) {
+        var vals = [], vr = /(?:^|\s)(\d+)\./g, v; while ((v = vr.exec(s.text))) vals.push(+v[1]);
+        if (!vals.length) throw new Error("절 번호를 찾을 수 없습니다.");
+        rv = [[+m[2], vals]];
+      } else refs.forEach(function (x) { var vs = []; x[2].split(",").forEach(function (gp) { var e = gp.split("-"); for (var k = +e[0]; k <= +e[e.length - 1]; k++) vs.push(k); }); rv.push([+x[1], vs]); });
+      rv.forEach(function (cv) { var l = chapters[chapters.length - 1]; if (l && l[0] === cv[0]) l[1] = l[1].concat(cv[1]); else chapters.push([cv[0], cv[1].slice()]); });
+    });
+    return book + " " + chapters.map(function (c) { return c[0] + ":" + verseRanges(c[1]); }).join(" ");
+  }
+  function mergeDoc(chosen) {
+    if (chosen.length < 2) throw new Error("합칠 절이나 슬라이드를 두 개 이상 선택해 주세요.");
+    var text = plain(); chosen = chosen.slice().sort(function (a, b) { return a.start - b.start; });
+    var kinds = {}; chosen.forEach(function (s) { kinds[s.kind] = 1; });
+    if (Object.keys(kinds).length !== 1 || ["bible", "kyodok", "message"].indexOf(chosen[0].kind) < 0) throw new Error("같은 종류의 슬라이드를 선택해 주세요.");
+    for (var i = 1; i < chosen.length; i++) if (text.slice(chosen[i - 1].end, chosen[i].start).split(/\r?\n/).some(function (l) { return l.trim() && !HEADER.test(l.trim()); })) throw new Error("중간에 다른 원고나 슬라이드가 없는 연속된 부분을 선택해 주세요.");
+    var kind = chosen[0].kind;
+    if (kind === "kyodok" && chosen.some(function (s) { return s.title !== chosen[0].title; })) throw new Error("같은 교독문의 연속된 부분을 선택해 주세요.");
+    var title = kind === "bible" ? scriptureTitle(chosen) : chosen[0].title, start = chosen[0].start, end = chosen[chosen.length - 1].end;
+    if (kind === "bible") {
+      var before = text.slice(0, start), re = /^[^\n]+$/gm, mm, lastM = null; while ((mm = re.exec(before))) lastM = mm;
+      if (lastM && lastM[0].trim() && HEADER.test(lastM[0].trim()) && !text.slice(lastM.index + lastM[0].length, start).trim()) start = lastM.index;
+    }
+    var restore = "";
+    if (kind === "bible" && chosen[chosen.length - 1].title !== title) {
+      var following = Manna.parseSlides(text).filter(function (s) { return s.start >= end && s.kind === "bible"; })[0];
+      if (following && !text.slice(end, following.start).split(/\r?\n/).some(function (l) { return HEADER.test(l.trim()); })) restore = "\n" + chosen[chosen.length - 1].title + "\n";
+    }
+    var lines = [{ nodes: [] }];
+    function add(t) { var ps = t.split("\n"); ps.forEach(function (p, k) { if (k) lines.push({ nodes: [] }); if (p) lines[lines.length - 1].nodes.push(document.createTextNode(p)); }); }
+    function addLines(ls) { ls.forEach(function (l, k) { if (k) lines.push({ nodes: [], lh: l.lh }); l.nodes.forEach(function (n) { lines[lines.length - 1].nodes.push(n); }); }); }
+    if (kind === "bible") add(title + "\n");
+    add("[");
+    chosen.forEach(function (s, k) { if (k) add(kind === "bible" ? " " : "\n"); addLines(cloneLines(s.start + 1, s.end - 1)); });
+    add("]"); if (restore) add(restore);
+    record(); replaceRange(start, end, lines); touched();
+    return title;
+  }
+  function merge() {
+    if (!sameModels(Manna.parseSlides(plain()), models)) refresh();
+    var s = sel(), chosen;
+    if (s && s.has && origin !== "cards") chosen = models.filter(function (m) { return s.start <= m.start && m.end <= s.end && m.kind !== "manuscript"; });
+    else chosen = chosenIdx().map(function (i) { return models[i]; });
+    try { var t = mergeDoc(chosen); selected = {}; refresh(); status("선택 부분을 한 슬라이드로 통합했습니다" + (t ? " · " + t : "")); }
+    catch (e) { alert(e.message); }
+  }
+
+  /* ── 글자 서식 (원고 표시 전용 · PPT에는 고르면 색·굵게·밑줄, 크기는 따로) ── */
+  var tb = {};
+  function exec(cmd, val) { ed.focus(); record(); try { document.execCommand("styleWithCSS", false, true); } catch (e) { } document.execCommand(cmd, false, val == null ? null : val); normalize(); changed(); syncFormat(); }
+  function wrapStyle(apply) {
+    ed.focus(); record(); try { document.execCommand("styleWithCSS", false, true); } catch (e) { }
+    document.execCommand("fontName", false, "mannamark");
+    Array.prototype.forEach.call(ed.querySelectorAll('[style*="mannamark"],font[face="mannamark"]'), function (e) { if (e.nodeName === "FONT") e.removeAttribute("face"); e.style.fontFamily = ""; apply(e); });
+    normalize(); changed();
+  }
+  function setSize(v) { v = Math.max(8, Math.min(96, +v || 16)); wrapStyle(function (e) { e.style.fontSize = v + "pt"; }); }
+  function setLetter(v) { v = Math.max(-2, Math.min(20, +v || 0)); wrapStyle(function (e) { e.style.letterSpacing = Math.floor(v * 96 / 72 * 64 + 1e-6) / 64 + "px"; }); }
+  function setLine(v) {
+    v = Math.max(80, Math.min(300, +v || 100)); var s = sel(); if (!s) return; record();
+    var text = plain(), pos = 0; blocks().forEach(function (b) { var len = textOf(b).length; if (pos + len >= s.start && pos <= s.end) b.style.lineHeight = v + "%"; pos += len + 1; });
+    changed();
+  }
+  function clearFormat() {
+    var s = sel(); if (!s) return; ed.focus(); record(); document.execCommand("removeFormat");
+    var pos = 0; blocks().forEach(function (b) { var len = textOf(b).length; if (pos + len >= s.start && pos <= s.end) b.style.lineHeight = ""; pos += len + 1; });
+    normalize(); changed();
+  }
+  function syncFormat() {
+    var s = window.getSelection(); if (!s || !s.rangeCount || !tb.size) return;
+    var n = s.getRangeAt(0).startContainer; if (!ed.contains(n)) return;
+    if (n.nodeType !== 3) { var w = document.createTreeWalker(n, 4).nextNode(); n = w || n; }
+    var f = n.nodeType === 3 ? fmtOf(n, blockOf(n)) : {};
+    if (document.activeElement !== tb.size) tb.size.value = Math.round(f.size || 16);
+    tb.bold.classList.toggle("on", !!f.b); tb.italic.classList.toggle("on", !!f.i); tb.under.classList.toggle("on", !!f.u);
+    if (document.activeElement !== tb.ls) tb.ls.value = f.ls ? +(f.ls * 72 / 96).toFixed(1) : 0;
+    var b = blockOf(n); if (document.activeElement !== tb.lh) tb.lh.value = b && b.style && /%$/.test(b.style.lineHeight) ? Math.round(parseFloat(b.style.lineHeight)) : 100;
+  }
+
+  /* ── 원고 파일 (.md는 SermonTool과 같은 모양이라 서로 열려요) ── */
+  function g(x) { return String(parseFloat((+x).toPrecision(6))); }
+  function escH(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;"); }
+  function inlineHtml(t, f, kind) {
+    var st = ["white-space:pre-wrap", "font-size:" + g(f.size || 16) + "pt"];
+    if (f.ls != null) st.push("letter-spacing:" + g(f.ls) + "px");
+    if (f.color) st.push("color:" + f.color);
+    if (f.b) st.push("font-weight:700");
+    if (f.i) st.push("font-style:italic");
+    if (f.u) st.push("text-decoration:underline");
+    var c = '<span style="' + st.join(";") + '">' + escH(t) + "</span>";
+    return kind ? '<mark data-sermon-ppt="' + kind + '" style="background-color:' + COLORS[kind] + ';color:inherit">' + c + "</mark>" : c;
+  }
+  function serialize() {
+    var text = plain(), marks = Manna.parseSlides(text).filter(function (s) { return s.kind !== "manuscript"; });
+    var cuts = {}; cuts[0] = 1; cuts[text.length] = 1; marks.forEach(function (s) { cuts[s.start] = 1; cuts[s.end] = 1; });
+    var bounds = Object.keys(cuts).map(Number).sort(function (a, b) { return a - b; }), pieces = [];
+    for (var i = 0; i + 1 < bounds.length; i++) { var a = bounds[i], b = bounds[i + 1], kind = null; marks.forEach(function (s) { if (s.start <= a && a < s.end) kind = s.kind; }); runs(a, b).forEach(function (r) { pieces.push([r.text, r.fmt, kind]); }); }
+    var bs = blocks(), bi = 0, cur = [], out = [];
+    function para(content, blk) {
+      var lh = blk && /%$/.test(blk.style.lineHeight) ? parseFloat(blk.style.lineHeight) : null, style = lh != null ? ' style="line-height:' + g(lh) + '%;-qt-line-height-type:proportional"' : "";
+      if (!content && style) style = style.slice(0, -1) + ';-qt-paragraph-type:empty"';
+      var empty = !content && !style ? ' style="-qt-paragraph-type:empty"' : "";
+      return "<p" + style + empty + ">" + (content || "<br>") + "</p>";
+    }
+    pieces.forEach(function (p) { p[0].split("\n").forEach(function (part, k) { if (k) { out.push(para(cur.join(""), bs[bi])); bi++; cur = []; } if (part) cur.push(inlineHtml(part, p[1], p[2])); }); });
+    out.push(para(cur.join(""), bs[bi]));
+    return MARKER + "\n\n" + out.join("\n") + "\n";
+  }
+  function loadDocument(value) {
+    if (value.replace(/^\s+/, "").indexOf(MARKER) === 0) {
+      value = value.replace(MARKER, "").trim().replace(/<mark\b[^>]*data-sermon-ppt="[^"]*"[^>]*>([\s\S]*?)<\/mark>/g, "$1").replace(/<\/p>\s*<p/g, "</p><p");
+      setHTML(value);
+    } else setPlain(value.replace(/==(\[[\s\S]*?\])==/g, "$1"));
+  }
+  function safeName(t) {
+    var n = String(t || "").replace(/[<>:"\/\\|?*\x00-\x1f]/g, "_").replace(/^[ .]+|[ .]+$/g, "").slice(0, 100); if (!n) n = "설교 원고";
+    if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i.test(n.split(".")[0])) n = "_" + n; return n;
+  }
+  function ask3(msg) {
+    return new Promise(function (res) {
+      var wrap = el("div", { cls: "modal" }), done = function (v) { wrap.remove(); res(v); };
+      wrap.appendChild(el("div", { cls: "modal-box" }, [el("b", { text: "원고 저장" }), el("p", { text: msg }), el("div", { cls: "folder-btns" }, [btn("취소", function () { done("cancel"); }), el("span", {}, [btn("저장 안 함", function () { done("discard"); }), " ", btn("저장", function () { done("save"); }, "primary")])])]));
+      document.body.appendChild(wrap);
+    });
+  }
+  function confirmLeave() {
+    if (!modified) return Promise.resolve(true);
+    return ask3("수정한 원고를 저장할까요?").then(function (a) { if (a === "cancel") return false; if (a === "save") return saveFile(false); return true; });
+  }
+  function clearRecovery() { try { localStorage.removeItem(REC_KEY); } catch (e) { } }
+  function setTitle(t) { titleIn.value = t || ""; }
+  function newFile() { confirmLeave().then(function (ok) { if (!ok) return; record(); setPlain(""); setTitle(""); fileHandle = null; fileName = ""; diskContent = null; modified = false; clearRecovery(); refresh(); }); }
+  function stem(n) { return String(n || "").replace(/\.[^.]+$/, ""); }
+  function openFile() {
+    confirmLeave().then(function (ok) {
+      if (!ok) return;
+      var got = function (text, name, handle) {
+        text = text.replace(/^\ufeff/, ""); record(); loadDocument(text); fileHandle = handle || null; fileName = name; diskContent = text;
+        setTitle(stem(name)); modified = false; clearRecovery(); refresh(); status("불러옴 · " + name);
+      };
+      if (window.showOpenFilePicker) {
+        window.showOpenFilePicker({ types: [{ description: "원고", accept: { "text/markdown": [".md"], "text/plain": [".txt"] } }] }).then(function (hs) { return hs[0].getFile().then(function (f) { return f.text().then(function (t) { got(t, f.name, hs[0]); }); }); }).catch(function (e) { if (e && e.name !== "AbortError") alert("불러오기 실패: " + e.message); });
+      } else {
+        var inp = el("input", { type: "file", accept: ".md,.txt" }); inp.addEventListener("change", function () { var f = inp.files[0]; if (f) f.text().then(function (t) { got(t, f.name, null); }); }); inp.click();
+      }
+    });
+  }
+  function backup(name, content) { if (!window.JuboKV) return; window.JuboKV.get("manna.sermon.backups").then(function (l) { l = Array.isArray(l) ? l : []; l.unshift({ at: new Date().toISOString(), name: name, content: content }); window.JuboKV.put("manna.sermon.backups", l.slice(0, 30)); }); }
+  function writeHandle(h, value) { return h.createWritable().then(function (w) { return w.write(value).then(function () { return w.close(); }); }); }
+  function saveFile(forceAs) {
+    var value = serialize(), title = titleIn.value.trim(), name = safeName(title) + ".md";
+    function finish(h, nm) { fileHandle = h; fileName = nm; diskContent = value; if (forceAs || !title) setTitle(stem(nm)); modified = false; clearRecovery(); status("저장 완료 · " + nm); return true; }
+    function saveAs() {
+      if (!window.showSaveFilePicker) { var a = el("a", { href: URL.createObjectURL(new Blob([value], { type: "text/markdown" })), download: name }); document.body.appendChild(a); a.click(); a.remove(); return Promise.resolve(finish(null, name)); }
+      var o = { suggestedName: name, types: [{ description: "옵시디언 원고", accept: { "text/markdown": [".md"] } }] }; if (window.MannaNotesDir) o.startIn = window.MannaNotesDir;
+      return window.showSaveFilePicker(o).then(function (h) { return writeHandle(h, value).then(function () { return finish(h, h.name); }); }).catch(function (e) { if (e && e.name !== "AbortError") alert("저장 실패: " + e.message); return false; });
+    }
+    if (forceAs) return saveAs();
+    if (fileHandle && /\.md$/i.test(fileName)) {
+      return fileHandle.getFile().then(function (f) { return f.text(); }).then(function (disk) {
+        if (diskContent != null && disk.replace(/^\ufeff/, "") !== diskContent) { alert("옵시디언 등에서 이 원고가 변경되었습니다. 덮어쓰지 않고 다른 이름으로 저장합니다."); return saveAs(); }
+        backup(fileName, disk); return writeHandle(fileHandle, value).then(function () { return finish(fileHandle, fileName); });
+      }).catch(function (e) { alert("저장 실패: " + (e && e.message)); return false; });
+    }
+    var dir = window.MannaNotesDir;
+    if (dir && title) return dir.requestPermission({ mode: "readwrite" }).then(function () { return dir.getFileHandle(name, { create: true }); }).then(function (h) { return h.getFile().then(function (f) { return f.text(); }).then(function (old) { if (old) backup(name, old); return writeHandle(h, value).then(function () { return finish(h, name); }); }); }).catch(function () { return saveAs(); });
+    return saveAs();
+  }
+  function templateBuf() {
+    var b64 = null;
+    return (window.JuboKV ? window.JuboKV.get("manna.template") : Promise.resolve(null)).then(function (t) {
+      if (t && t.data) b64 = t.data; else if (window.CHURCH_PPTX) b64 = window.CHURCH_PPTX;
+      if (!b64) return null;
+      var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer;
+    });
+  }
+  function exportFile(forceAs) {
+    var text = plain(); if (!text.trim()) return;
+    var d = new Date(), title = titleIn.value.trim() || "예배_" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var name = safeName(title) + ".pptx", mk = $("#s2-make"); if (mk) mk.disabled = true;
+    templateBuf().then(function (tpl) { return MannaTpl.exportSermon(text, runs, { template: tpl, emphasis: cfg.emphasis, sizes: cfg.sizes }); }).then(function (r) {
+      var save;
+      if (forceAs || !(window.JuboFolderName && window.JuboFolderName())) {
+        if (window.showSaveFilePicker) save = window.showSaveFilePicker({ suggestedName: name, types: [{ description: "PowerPoint", accept: { "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"] } }] }).then(function (h) { return writeHandle(h, r.file).then(function () { return h.name; }); });
+        else save = window.JuboSaveBlob(r.file, name);
+      } else save = window.JuboSaveBlob(r.file, name);
+      return save.then(function (where) { status("PPT 생성 완료 · " + r.count + "장 · " + name); alert(r.count + "장으로 만들었습니다.\n" + where + "\n\n예배 전 PowerPoint에서 줄바꿈과 글자 크기를 확인해 주세요."); });
+    }).catch(function (e) { if (e && e.name === "AbortError") return; alert("PPT 생성 실패: " + (e && e.message ? e.message : e)); }).then(function () { if (mk) mk.disabled = false; });
+  }
+  function saveRecovery() { if (!modified || !ed) return; try { localStorage.setItem(REC_KEY, JSON.stringify({ html: serialize(), title: titleIn.value, name: fileName })); } catch (e) { status("복구본 저장 실패 · Ctrl+S로 저장해 주세요"); } }
+  function restoreRecovery() {
+    var p = null; try { p = JSON.parse(localStorage.getItem(REC_KEY) || "null"); } catch (e) { }
+    if (!p) { var old = null; try { old = JSON.parse(localStorage.getItem(OLD_KEY) || "null"); } catch (e) { } if (old && (old.원고 || "").trim()) p = { plain: old.원고, title: old.제목 || "" }; try { localStorage.removeItem(OLD_KEY); } catch (e) { } }
+    if (!p) return;
+    if (confirm("지난 실행에서 저장하지 못한 원고가 있습니다. 복구할까요?")) { if (p.html) loadDocument(p.html); else setPlain(p.plain || ""); setTitle(p.title || ""); fileName = p.name || ""; modified = true; if (!p.html) saveRecovery(); }
+    else clearRecovery();
+  }
+
+  /* ── 디자인 창 (평소엔 숨김) ── */
+  function designPanel() {
+    var old = $(".design-float"); if (old) { old.remove(); return; }
+    var box = el("div", { cls: "design-float", role: "dialog" });
+    function draw() {
+      box.innerHTML = "";
+      (window.JuboKV ? window.JuboKV.get("manna.template") : Promise.resolve(null)).then(function (t) {
+        var own = t && t.data, has = own || window.CHURCH_PPTX;
+        box.appendChild(el("div", { cls: "df-h" }, [el("b", { text: "PPT 디자인" }), btn("닫기", function () { box.remove(); })]));
+        var th = el("div", { cls: "df-th on" }, [!own && window.CHURCH_PPTX_THUMB ? el("img", { src: window.CHURCH_PPTX_THUMB, alt: "" }) : el("div", { cls: "df-none", text: has ? "PPT 템플릿" : "흰 바탕" }), el("span", { text: own ? "기본 디자인 · " + (t.name || "고른 템플릿") : has ? "기본 디자인 (교회 템플릿)" : "기본 디자인 (템플릿 없음)" })]);
+        box.appendChild(th);
+        box.appendChild(el("p", { cls: "mini", text: has ? "교회 PPT 템플릿의 레이아웃에 글을 채워요. 성경은 2번째, 교독문은 4번째, 핵심 문장은 6번째, 빈 화면은 7번째 레이아웃을 써요." : "템플릿이 없으면 흰 바탕에 글상자로 만들어요. 교회 템플릿(.pptx)을 고르면 그 디자인으로 만들어요." }));
+        var inp = el("input", { type: "file", accept: ".pptx", hidden: "" });
+        inp.addEventListener("change", function () { var f = inp.files[0]; if (!f) return; f.arrayBuffer().then(function (ab) { var u = new Uint8Array(ab), s = ""; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return window.JuboKV.put("manna.template", { name: f.name, data: btoa(s) }); }).then(function () { A().flash("‘" + f.name + "’을 PPT 템플릿으로 정했어요."); draw(); }); });
+        box.appendChild(el("div", { cls: "set-btns" }, [inp, btn("템플릿 파일 고르기", function () { inp.click(); }), own ? btn(window.CHURCH_PPTX ? "교회 템플릿으로 되돌리기" : "템플릿 빼기", function () { window.JuboKV.put("manna.template", null).then(draw); }) : null]));
+      });
+    }
+    draw(); document.body.appendChild(box);
+  }
+
+  function help() {
+    alert("1. 제목을 적고 원고를 작성합니다.\n2. 글자를 선택해 크기·색상·굵게·밑줄을 적용합니다.\n3. PPT에 보일 문장은 [대괄호]로 감쌉니다.\n4. /요3:16-17 또는 /1번 뒤에서 Enter를 누릅니다.\n5. 원고 저장 → PPT 만들기를 누릅니다.\n\n" +
+      "노랑: PPT 핵심 문장 / 연한 빨강: 성경 / 연한 파랑: 교독문\n원고와 옵시디언에 표시되며 PPT 배경에는 들어가지 않습니다.\n오른쪽 카드에서 직접 수정하거나 ×로 삭제할 수 있습니다.\n원고에서 여러 절을 드래그한 뒤 선택 절 통합을 누르세요.\n같은 성경의 다른 장도 통합할 수 있습니다.\n\n" +
+      "옵시디언: 같은 .md 파일을 읽기 보기로 열면 서식이 보입니다.\nHTML 서식이 들어 있어 소스 편집에서는 태그가 보일 수 있습니다.\n기존 v1 원고도 불러올 수 있습니다.\n\n" +
+      "Ctrl+S 지정 폴더에 저장 / Ctrl+Shift+S 다른 이름으로 저장\nCtrl+Shift+E PPT를 다른 위치에 저장\nCtrl+O 불러오기 / Ctrl+B 굵게 / Ctrl+U 밑줄 / Ctrl+I 기울임\n\nPPT 글자 크기는 기본적으로 기존 템플릿을 따릅니다.\n오른쪽 카드는 슬라이드 구성 안내이며 실제 PPT 렌더링은 아닙니다.\n\n성경·교독문 자료는 ⚙ 설정에서 처음 한 번만 넣으면 돼요.");
+  }
+
+  function onPaste(ev, target) {
+    var cd = ev.clipboardData; if (!cd) return; ev.preventDefault();
+    var html = cd.getData("text/html"), lines;
+    if (html) { var d = document.createElement("div"); d.innerHTML = html; lines = htmlToLines(d); } else lines = textLines(cd.getData("text/plain").replace(/\r\n/g, "\n"));
+    if (target === ed) { var s = sel(); if (!s) return; record(); replaceRange(s.start, s.end, lines); var n = lines.reduce(function (a, l, i) { return a + (i ? 1 : 0) + l.nodes.reduce(function (x, y) { return x + y.textContent.length; }, 0); }, 0); select(s.start + n); changed(); }
+    else { var t = lines.map(function (l) { return l.nodes.map(function (x) { return x.textContent; }).join(""); }).join("\n"); document.execCommand("insertText", false, t); }
+  }
+
+  function build(v) {
+    v.innerHTML = ""; v.classList.add("sermon2");
+    titleIn = el("input", { cls: "in s2-title", placeholder: "설교 제목을 입력하세요" });
+    titleIn.addEventListener("input", function () { modified = true; });
+    var top = el("div", { cls: "s2-top" }, [titleIn, btn("새 원고", newFile), btn("불러오기", openFile), btn("원고 저장", function () { saveFile(false); }), el("button", { type: "button", id: "s2-make", cls: "b sm primary", text: "PPT 만들기", on: { click: function () { exportFile(false); } } }), btn("디자인", designPanel, "", "PPT 디자인 보기·바꾸기"), btn("사용 안내", help)]);
+    ed = el("div", { id: "s2-ed", cls: "s2-ed", contenteditable: "true", spellcheck: "false", "data-ph": "이곳에 설교 원고를 작성하세요.\n\n화면에 보여 줄 문장은 [대괄호]로 감싸 주세요.\n성경: /요3:16-17   교독문: /1번\n명령어 뒤에서 Enter를 누르면 본문이 입력됩니다." });
+    try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) { }
+    setPlain("");
+    tb.size = el("input", { type: "number", cls: "in s2-num", min: "8", max: "96", value: "16", title: "글자 크기" });
+    tb.size.addEventListener("change", function () { setSize(tb.size.value); });
+    tb.bold = btn("굵게", function () { exec("bold"); }); tb.italic = btn("기울임", function () { exec("italic"); }); tb.under = btn("밑줄", function () { exec("underline"); });
+    var color = el("input", { type: "color", hidden: "" }); color.addEventListener("change", function () { exec("foreColor", color.value); });
+    tb.ls = el("input", { type: "number", cls: "in s2-num", min: "-2", max: "20", step: "0.5", value: "0", title: "자간" }); tb.ls.addEventListener("change", function () { setLetter(tb.ls.value); });
+    tb.lh = el("input", { type: "number", cls: "in s2-num", min: "80", max: "300", value: "100", title: "행간" }); tb.lh.addEventListener("change", function () { setLine(tb.lh.value); });
+    [tb.bold, tb.italic, tb.under].forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault(); }); });
+    statusEl = el("p", { cls: "mini s2-status", text: "" });
+    var left = el("div", { cls: "s-left s2-left" }, [
+      el("div", { cls: "s2-row" }, [el("span", { cls: "lab", text: "원고 작성" }), el("span", { cls: "grow" }), btn("↶", function () { history(false); }, "", "되돌리기 (Ctrl+Z)"), btn("↷", function () { history(true); }, "", "다시 하기 (Ctrl+Y)")]),
+      el("div", { cls: "s2-row" }, [el("span", { cls: "mini", text: "글자 크기" }), tb.size, el("span", { cls: "mini", text: "pt" }), tb.bold, tb.italic, tb.under, color, btn("글자색", function () { color.click(); }), btn("서식 지우기", clearFormat)]),
+      el("div", { cls: "s2-row" }, [el("span", { cls: "mini", text: "자간" }), tb.ls, el("span", { cls: "mini", text: "pt" }), el("span", { cls: "mini", text: "행간" }), tb.lh, el("span", { cls: "mini", text: "%" }), el("span", { cls: "mini muted", text: "원고 표시 전용 · PPT는 템플릿 유지" })]),
+      el("p", { cls: "mini muted", text: "PPT 표시   🟨 핵심 문장   🟥 성경   🟦 교독문   ▫ 빈 화면" }),
+      ed,
+      el("div", { cls: "s2-row" }, [btn("성경 · 교독문 변환", convertAll), btn("선택 문장 → 슬라이드", wrapSelection), btn("선택 절 통합", merge), btn("빈 화면 추가", addBlank)]),
+      statusEl
+    ]);
+    countEl = el("span", { cls: "lab", text: "슬라이드 구성" });
+    list = el("div", { cls: "s2-cards" });
+    function chk(key, text, tip) { var c = el("input", { type: "checkbox" }); c.checked = !!cfg[key]; c.addEventListener("change", function () { cfg[key] = c.checked; saveCfg(); }); return el("label", { cls: "chk", title: tip || null }, [c, " " + text]); }
+    var right = el("div", { cls: "s-right s2-right" }, [
+      countEl, el("p", { cls: "mini muted", text: "제목 클릭: 원고 위치 이동 · 카드 본문: 바로 수정\nCtrl로 여러 카드 선택 · 대괄호 밖 원고: 빈 화면" }), list,
+      el("div", { cls: "s2-row" }, [btn("선택 슬라이드 합치기", merge), btn("선택 삭제", function () { deleteIdx(chosenIdx()); })]),
+      chk("emphasis", "PPT에 글자색 · 굵게 · 밑줄 적용"), chk("sizes", "PPT에 원고의 글자 크기도 적용", "끄면 PPT 템플릿의 큰 글자 크기를 유지합니다.")
+    ]);
+    var split = el("div", { cls: "s2-split" }, [left, right]);
+    v.appendChild(top); v.appendChild(split);
+    v.appendChild(el("p", { cls: "mini muted s2-foot", text: "서식은 원고 파일에 함께 저장됩니다. 옵시디언에서는 읽기 보기로 확인하세요.  ·  15초마다 복구본 저장" }));
+    if (window.MannaSplit) window.MannaSplit.attach(split, [left, right], "manna.split.sermon");
+
+    ed.addEventListener("beforeinput", function (ev) {
+      if (ev.inputType === "historyUndo" || ev.inputType === "historyRedo") { ev.preventDefault(); history(ev.inputType === "historyRedo"); return; }
+      if (ev.inputType === "insertLineBreak") { ev.preventDefault(); document.execCommand("insertParagraph"); return; }
+      typing();
+    });
+    ed.addEventListener("input", changed);
+    ed.addEventListener("paste", function (ev) { onPaste(ev, ed); });
+    ed.addEventListener("keydown", function (ev) {
+      origin = "editor";
+      if (ev.key === "Enter" && !ev.isComposing) { if (convertCurrent()) { } return; }
+      if ((ev.ctrlKey || ev.metaKey) && !ev.altKey) {
+        var k = ev.key.toLowerCase();
+        if (k === "z") { ev.preventDefault(); history(ev.shiftKey); }
+        else if (k === "y") { ev.preventDefault(); history(true); }
+        else if (k === "b") { ev.preventDefault(); exec("bold"); } else if (k === "i") { ev.preventDefault(); exec("italic"); } else if (k === "u") { ev.preventDefault(); exec("underline"); }
+      }
+    });
+    ed.addEventListener("mousedown", function () { origin = "editor"; });
+    document.addEventListener("selectionchange", function () { if (document.activeElement === ed) { syncFormat(); follow(); } });
+    document.addEventListener("keydown", function (ev) {
+      if (!(ev.ctrlKey || ev.metaKey) || v.hidden) return; var k = ev.key.toLowerCase();
+      if (k === "s") { ev.preventDefault(); ev.stopPropagation(); saveFile(ev.shiftKey); }
+      else if (k === "e" && ev.shiftKey) { ev.preventDefault(); exportFile(true); }
+      else if (k === "o") { ev.preventDefault(); openFile(); }
+    });
+    setInterval(saveRecovery, 15000);
+    window.addEventListener("beforeunload", function (ev) { if (modified) { saveRecovery(); ev.preventDefault(); ev.returnValue = ""; } });
+    refresh();
+  }
+  var started = false;
+  function show() { if (!started) { started = true; restoreRecovery(); refresh(); } }
+
+  window.MannaSermon = {
+    build: build, show: show, refresh: refresh,
+    plain: function () { return ed ? plain() : ""; }, html: function () { return ed ? serialize() : ""; }, title: function () { return titleIn ? titleIn.value : ""; },
+    load: function (d) { if (!ed || !d) return; if (d.html) loadDocument(d.html); else if (d.원고 != null) setPlain(d.원고); setTitle(d.제목 || ""); modified = true; refresh(); },
+    _t: { runs: runs, select: select, sel: sel, replaceText: replaceText, convertCurrent: convertCurrent, serialize: serialize, loadDocument: loadDocument, models: function () { return models; }, pick: pick, merge: merge, cards: function () { return cards; }, history: history, setSize: setSize, exportRuns: runs }
+  };
+})();
+
+</script>
+<script>
+/* 만나 화면: 위쪽 탭(주보 · 설교 PPT · 찬양 PPT)과 설교 PPT 탭 */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function el(tag, a, kids) {
+    var e = document.createElement(tag); a = a || {};
+    Object.keys(a).forEach(function (k) { if (k === "text") e.textContent = a[k]; else if (k === "cls") e.className = a[k]; else if (k === "on") Object.keys(a.on).forEach(function (ev) { e.addEventListener(ev, a.on[ev]); }); else if (a[k] != null) e.setAttribute(k, a[k]); });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function sunday() { try { return (window.JuboDate && window.JuboDate()) || ""; } catch (e) { return ""; } }
+
+  /* ── 탭 ── */
+  function showTab(t) {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
+    $(".main-split").hidden = t !== "jubo";
+    ["sermon", "song"].forEach(function (k) { var v = $("#" + k + "-view"); if (v) v.hidden = t !== k; });
+    Array.prototype.forEach.call(document.querySelectorAll(".jubo-only"), function (e) { e.hidden = t !== "jubo"; });
+    try { localStorage.setItem("manna.tab", t); } catch (e) { }
+    if (t === "sermon" && window.MannaSermon) window.MannaSermon.show();
+    if (window.MannaTabs && window.MannaTabs[t]) window.MannaTabs[t]();
+  }
+
+  /* ── 설교 탭: sermontab.js (SermonTool과 같은 화면) ── */
+  function flash(msg) { if (window.JuboBanner) window.JuboBanner(msg); }
+  function safe(n) { return (String(n || "").replace(/[<>:"\/\\|?*\x00-\x1f]/g, "_").trim().slice(0, 60)) || "설교"; }
+  function build() { var v = $("#sermon-view"); if (v && window.MannaSermon) window.MannaSermon.build(v); }
+  /* ── 비공개 자료 (성경·교독문·찬송가): 공개 주소에는 없고, 이 PC 크롬 안(IndexedDB)에만 ── */
+  var DATA = { 성경: {}, 교독문: {}, 찬송가: [] };
+  function applyData() { window.MANNA_BIBLE = DATA.성경 || {}; window.MANNA_KYODOK = DATA.교독문 || {}; }
+  function counts() { return { 성경: Object.keys(DATA.성경 || {}).length, 교독문: Object.keys(DATA.교독문 || {}).length, 찬송가: (DATA.찬송가 || []).length }; }
+  function storeData() { applyData(); if (window.JuboKV) window.JuboKV.put("manna.data", DATA); }
+  function loadData() {
+    if (window.MANNA_PRIVATE) { DATA = Object.assign(DATA, window.MANNA_PRIVATE); applyData(); }
+    if (window.JuboKV) window.JuboKV.get("manna.data").then(function (d) { if (d && (Object.keys(d.성경 || {}).length || Object.keys(d.교독문 || {}).length || (d.찬송가 || []).length)) { DATA = Object.assign({ 성경: {}, 교독문: {}, 찬송가: [] }, d); applyData(); } });
+  }
+  function isBible(d) { var ks = Object.keys(d); return ks.length > 0 && ks.slice(0, 20).every(function (k) { return /^[가-힣\d]+\d+:\d+(?:-\d+)?$/.test(k) && typeof d[k] === "string"; }); }
+  function isKyodok(d) { var ks = Object.keys(d); return ks.length > 0 && ks.slice(0, 20).every(function (k) { return /\d+번$/.test(k) && Array.isArray(d[k]); }); }
+  function takeData(d, name) {
+    if (!d || typeof d !== "object") return false;
+    var got = [];
+    if (d._만나자료) {
+      if (d.성경 && Object.keys(d.성경).length) { DATA.성경 = d.성경; got.push("성경 " + Object.keys(d.성경).length + "절"); }
+      if (d.교독문 && Object.keys(d.교독문).length) { DATA.교독문 = d.교독문; got.push("교독문 " + Object.keys(d.교독문).length + "편"); }
+      if (d.찬송가 && d.찬송가.length) { DATA.찬송가 = d.찬송가; got.push("찬송가 " + d.찬송가.length + "곡"); }
+    } else if (isBible(d)) { DATA.성경 = d; got.push("성경 " + Object.keys(d).length + "절"); }
+    else if (isKyodok(d)) { DATA.교독문 = d; got.push("교독문 " + Object.keys(d).length + "편"); }
+    else return false;
+    storeData(); refreshSettings();
+    flash(got.length ? got.join(", ") + "을 이 PC에 넣었어요. 설교 원고에서 ‘/요3:16’처럼 쓰고 Enter를 누르면 본문이 들어가요." : "‘" + name + "’에 넣을 자료가 없어요.");
+    return true;
+  }
+
+  /* ── ⚙ 설정: 한 번 정하는 것들을 한곳에서 ── */
+  var setBox = null;
+  function refreshSettings() { if (setBox) { var p = setBox.parentNode; setBox.remove(); setBox = null; if (p) openSettings(); } }
+  function row(title, state, btns, note) {
+    return el("div", { cls: "set-row" }, [el("div", { cls: "set-h" }, [el("b", { text: title }), el("span", { cls: "mini", text: state })]),
+      note ? el("p", { cls: "mini", text: note }) : null, el("div", { cls: "set-btns" }, btns)]);
+  }
+  function b(text, fn, cls) { return el("button", { type: "button", cls: "b sm " + (cls || ""), text: text, on: { click: fn } }); }
+  function pick(accept, fn) { var f = el("input", { type: "file", accept: accept }); f.addEventListener("change", function () { if (f.files[0]) fn(f.files[0]); }); f.click(); }
+  function readJSON(file) { var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); if (d._교회배경) { flash("이제 PPT 디자인은 교회 PPT 템플릿(.pptx)을 써요. 설교 PPT 탭 [디자인]에서 골라 주세요."); } else if (!takeData(d, file.name)) flash("‘" + file.name + "’은 만나 자료 파일이 아니에요."); } catch (e) { flash("‘" + file.name + "’을 읽지 못했어요."); } }; r.readAsText(file, "utf-8"); }
+  function openSettings() {
+    var wrap = el("div", { cls: "modal" }), close = function () { wrap.remove(); setBox = null; };
+    var c = counts(), folder = window.JuboFolderName ? window.JuboFolderName() : "", notes = window.MannaNotesDir ? window.MannaNotesDir.name : "";
+    setBox = el("div", { cls: "modal-box set-box" }, [
+      el("b", { text: "⚙ 설정" }),
+      row("저장 폴더", folder ? "‘" + folder + "’" : "아직 안 골랐어요",
+        [b(folder ? "폴더 바꾸기" : "폴더 고르기", function () { window.JuboPickFolder().then(refreshSettings); }), folder ? b("폴더 안 파일 보기", function () { close(); window.JuboOpenFolder(); }) : null],
+        "주보 PDF·백업·PPT가 여기에 저장돼요. 브라우저는 보안 때문에 윈도 탐색기를 직접 열 수 없어서, 파일은 ‘폴더 안 파일 보기’에서 열어요."),
+      row("원고 폴더 (옵시디언)", notes ? "‘" + notes + "’" : "아직 안 골랐어요", [b(notes ? "폴더 바꾸기" : "폴더 고르기", pickNotes), notes ? b("빼기", function () { window.MannaNotesDir = null; if (window.JuboKV) window.JuboKV.put("manna.notesdir", null); refreshSettings(); }) : null],
+        "설교 원고(.md)를 [원고 저장]하면 제목 이름으로 이 폴더에 저장돼요. 고르지 않으면 저장할 때마다 물어요."),
+      row("PPT 배경 템플릿", "설교 PPT 탭 [디자인]에서 봐요", [b("디자인 창 열기", function () { close(); var d = document.querySelector("#tabs [data-tab=sermon]"); if (d) d.click(); setTimeout(function () { var x = [].slice.call(document.querySelectorAll("#sermon-view .b")).filter(function (y) { return y.textContent === "디자인"; })[0]; if (x) x.click(); }, 50); })],
+        "교회 PPT 템플릿(.pptx)의 레이아웃에 글을 채워 PPT를 만들어요."),
+      row("성경 · 교독문", (c.성경 ? "성경 " + c.성경 + "절" : "성경 없음") + " · " + (c.교독문 ? "교독문 " + c.교독문 + "편" : "교독문 없음"),
+        [b("자료 파일 고르기", function () { pick(".json,application/json", readJSON); }), (c.성경 || c.교독문) ? b("빼기", function () { DATA.성경 = {}; DATA.교독문 = {}; storeData(); refreshSettings(); }) : null],
+        "‘만나_자료.json’이나 bible_ko.json·kyodok_ko.json을 고르면 이 PC 크롬 안에만 들어가요. 인터넷 주소에는 올라가지 않아요."),
+      row("찬송가", c.찬송가 ? c.찬송가 + "곡" : "없음", [], "한국찬송가공회 허락을 받으면 같은 자료 파일로 넣을 수 있게 자리만 만들어 두었어요."),
+      row("PPT 글꼴", "", [el("a", { cls: "b sm", href: "fonts/manna-fonts.zip", target: "_blank", text: "글꼴 받기" }), el("a", { cls: "b sm", href: "https://www.sandollcloud.com/free-font/17547/ACCchildrenfallOTF", target: "_blank", text: "ACC어린이가을담은 안내" })],
+        "받은 글꼴 파일을 두 번 눌러 [설치]하면 PPT에서 같은 모양으로 보여요."),
+      el("div", { cls: "folder-btns" }, [el("span"), b("닫기", close)])
+    ]);
+    wrap.appendChild(setBox); wrap.addEventListener("click", function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+  }
+
+  window.MannaApp = {
+    takeData: takeData, openSettings: openSettings,
+    exportData: function () { var o = { 설교: { 제목: window.MannaSermon.title(), html: window.MannaSermon.html() } }, cn = counts(); if (cn.성경 || cn.교독문 || cn.찬송가) o.자료 = DATA; (window.MannaExtra || []).forEach(function (x) { o[x.key] = x.get(); }); return o; },
+    importData: function (d) { if (!d) return; if (d.설교) window.MannaSermon.load(d.설교); if (d.자료) { DATA = Object.assign({ 성경: {}, 교독문: {}, 찬송가: [] }, d.자료); storeData(); } (window.MannaExtra || []).forEach(function (x) { if (d[x.key]) x.set(d[x.key]); }); },
+    sermonText: function () { return window.MannaSermon.plain(); }, sermonTitle: function () { return window.MannaSermon.title(); },
+    el: el, flash: flash, sunday: sunday, safe: safe, data: function () { return DATA; },
+    setChurch: function () { }
+  };
+  function pickNotes() {
+    if (!window.showDirectoryPicker) { flash("이 브라우저는 폴더를 고를 수 없어요. 크롬에서 열어 주세요."); return; }
+    window.showDirectoryPicker({ id: "manna-notes", mode: "readwrite" }).then(function (h) { window.MannaNotesDir = h; if (window.JuboKV) window.JuboKV.put("manna.notesdir", h); refreshSettings(); }).catch(function () { });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    loadData(); build();
+    if (window.JuboKV) window.JuboKV.get("manna.notesdir").then(function (h) { if (h) window.MannaNotesDir = h; });
+    var g = $("#settings"); if (g) g.addEventListener("click", openSettings);
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function (b) {
+      b.addEventListener("click", function () { if (!b.disabled) showTab(b.getAttribute("data-tab")); });
+    });
+    var t = "jubo"; try { t = localStorage.getItem("manna.tab") || "jubo"; } catch (e) { }
+    showTab(["sermon", "song"].indexOf(t) >= 0 ? t : "jubo");
+  });
+})();
+
+</script>
+<script>
+/* 만나: 찬양 PPT 탭과 주일 예배 PPT 탭 */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var A = function () { return window.MannaApp; };
+  function el() { return A().el.apply(null, arguments); }
+  function flash(t) { A().flash(t); }
+  function b(text, fn, cls) { return el("button", { type: "button", cls: "b sm " + (cls || ""), text: text, on: { click: fn } }); }
+  function ls(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { flash("크롬 저장 공간이 부족해요."); } }
+
+  /* ── 공통: 디자인 고르기 · PPT 저장 ── */
+  function designPicker(box, get, set) {
+    box.innerHTML = "";
+    var auto = Manna.theme(Manna.seasonFor(A().sunday()));
+    [["auto", "오늘 절기에 맞게 (" + auto.name + ")", auto.key]].concat(Manna.THEMES.map(function (t) { return [t.key, t.name, t.key]; })).forEach(function (o) {
+      var pic = window.MANNA_BG && window.MANNA_BG[o[2]];
+      var x = el("button", { type: "button", cls: "s-th" + (get() === o[0] ? " on" : ""), title: o[1] }, [pic ? el("img", { src: pic, alt: "" }) : null, el("span", { text: o[1] })]);
+      x.addEventListener("click", function () { set(o[0]); designPicker(box, get, set); });
+      box.appendChild(x);
+    });
+  }
+  function themeKey(d) { return d === "auto" || !d ? Manna.seasonFor(A().sunday()) : d; }
+  function makePPT(items, design, name, btn, caption) {
+    if (!window.PptxGenJS) { flash("이 파일에서는 PPT를 만들 수 없어요."); return; }
+    var r;
+    try { r = Manna.exportThemed(items, null, { text: "#222222", accent: "#6b7c85" }, null, caption); }
+    catch (e) { flash(e && e.message ? e.message : "PPT를 만들지 못했어요."); return; }
+    if (btn) btn.disabled = true; flash("PPT를 만들고 있어요…");
+    r.deck.write({ outputType: "blob", compression: true }).then(function (blob) { return window.JuboSaveBlob(blob, name); })
+      .then(function (where) { flash(r.count + "장으로 만들어 " + where + " ‘" + name + "’로 저장했어요. 예배 전 PowerPoint에서 줄바꿈과 글자 크기를 확인해 주세요."); })
+      .catch(function () { flash("PPT를 만들지 못했어요."); }).then(function () { if (btn) btn.disabled = false; });
+  }
+
+  /* ── 찬양 곡 목록: 내 곡(이 PC 크롬 안) + 비공개 자료의 찬송가 ── */
+  var MY = [], SET = ls("manna.songset.v1", { 고른곡: [], 줄수: 2, 제목화면: true, 악보: false, 작은제목: true, 디자인: "auto" }), cur = null;
+  function loadSongs() { if (window.JuboKV) return window.JuboKV.get("manna.songs").then(function (d) { MY = Array.isArray(d) ? d : []; }); return Promise.resolve(); }
+  function saveSongs() { if (window.JuboKV) window.JuboKV.put("manna.songs", MY); }
+  function hymns() { return (A().data().찬송가 || []).map(function (s, i) { return Object.assign({ id: "h" + i, 묶음: true }, s); }); }
+  function all() { return hymns().concat(MY.slice().sort(function (a, b) { return (a.title || "") > (b.title || "") ? 1 : -1; })); }
+  function byId(id) { return all().filter(function (s) { return s.id === id; })[0]; }
+  function findSong(q) { return Manna.searchSongs(all(), q)[0]; }
+  function label(s) { var n = (s.meta || {}).number; return (n ? n + "장 " : "") + (s.title || "제목 없는 곡"); }
+
+  function buildSongs() {
+    var v = $("#song-view"); if (!v || v.dataset.built) return; v.dataset.built = "1";
+    var q = el("input", { cls: "in", placeholder: "찬송가 번호나 곡 제목으로 찾기" }), list = el("div", { cls: "s-cards song-list" });
+    var fileIn = el("input", { type: "file", accept: ".pptx", multiple: "multiple" }); fileIn.hidden = true;
+    var left = el("div", { cls: "s-col" }, [el("p", { cls: "lab", text: "곡 목록" }), q, list,
+      el("div", { cls: "set-btns" }, [b("새 곡", function () { edit({ id: "s" + Date.now().toString(36), title: "", lyrics: "", order: "", meta: { rights: "own" }, 새곡: true }); }),
+        b("PPT 가져오기", function () { fileIn.click(); }), fileIn]),
+      el("p", { cls: "mini", text: "곡을 눌러 고치고, 네모를 눌러 이번 찬양에 넣어요. PPT 가져오기는 교회에 있던 찬양 PPT(.pptx)를 곡 하나로 넣어요." })]);
+    var fT = el("input", { cls: "in", placeholder: "곡 제목" }), fN = el("input", { cls: "in", placeholder: "번호 (없으면 비움)" }), fL = el("textarea", { cls: "in s-text", placeholder: "가사를 넣어 주세요. 빈 줄로 덩어리를 나누고, ‘1절’ ‘후렴’ 같은 줄을 쓰면 그 아래 덩어리 이름이 돼요." }),
+      fO = el("input", { cls: "in", placeholder: "비우면 적힌 순서대로 · 예: 1-후렴-2-후렴" }), parts = el("p", { cls: "mini" }), note = el("p", { cls: "mini" });
+    var mid = el("div", { cls: "s-col wide" }, [el("p", { cls: "lab", text: "곡 고치기" }),
+      el("div", { cls: "two" }, [el("label", { cls: "field" }, [el("span", { cls: "lab", text: "번호" }), fN]), el("label", { cls: "field" }, [el("span", { cls: "lab", text: "곡 제목" }), fT])]),
+      fL, parts, el("label", { cls: "field" }, [el("span", { cls: "lab", text: "부를 순서" }), fO]), note,
+      el("div", { cls: "set-btns" }, [b("곡 저장", saveCur, "primary"), b("지우기", delCur)])]);
+    var pick = el("div", { cls: "s-cards" }), des = el("div", { cls: "s-design" });
+    var per = el("select", { cls: "in" }); for (var i = 1; i <= 6; i++) per.appendChild(el("option", { value: String(i), text: "한 화면 " + i + "줄" }));
+    per.value = String(SET.줄수 || 2); per.addEventListener("change", function () { SET.줄수 = +per.value; lsSet("manna.songset.v1", SET); });
+    function chk(key, text) { var c = el("input", { type: "checkbox" }); c.checked = !!SET[key]; c.addEventListener("change", function () { SET[key] = c.checked; lsSet("manna.songset.v1", SET); }); return el("label", { cls: "chk" }, [c, " " + text]); }
+    var mk = el("button", { type: "button", cls: "b primary", text: "찬양 PPT 만들기" });
+    mk.addEventListener("click", function () {
+      var songs = SET.고른곡.map(byId).filter(Boolean); if (!songs.length) { flash("곡 목록에서 네모를 눌러 이번 찬양에 넣을 곡을 골라 주세요."); return; }
+      var items; try { items = Manna.songsToItems(songs, SET.줄수, SET.제목화면, true, SET.악보); } catch (e) { flash(e.message); return; }
+      makePPT(items, SET.디자인, "찬양_" + (A().sunday() || "오늘") + ".pptx", mk, SET.작은제목);
+    });
+    var right = el("div", { cls: "s-col" }, [el("p", { cls: "lab", text: "이번 찬양 (부를 순서)" }), pick, per,
+      chk("제목화면", "곡마다 제목 화면 넣기"), chk("악보", "악보가 있는 곡은 악보로 보여 주기"), chk("작은제목", "화면 아래에 곡 제목 작게 넣기"),
+      el("div", { cls: "s-make-row" }, [mk])]);
+    v.appendChild(el("div", { cls: "dev-note" }, [el("b", { text: "개발 중이에요." }), " 찬양 PPT는 아직 만들고 있어요. 곡을 넣고 시험으로 PPT를 만들어 볼 수는 있지만, 디자인과 기능이 바뀔 수 있어요."]));
+    v.appendChild(left); v.appendChild(mid); v.appendChild(right);
+    if (window.MannaSplit) window.MannaSplit.attach(v, [left, mid, right], "manna.split.song");
+    v.appendChild(el("p", { cls: "mini foot", text: "내가 넣은 가사는 이 PC에만 저장됩니다. 저작권이 있는 곡은 교회가 쓸 권리가 있는 범위에서 사용해 주세요." }));
+
+    function renderList() {
+      list.innerHTML = "";
+      var found = Manna.searchSongs(all(), q.value);
+      if (!found.length) list.appendChild(el("p", { cls: "mini", text: all().length ? "찾는 곡이 없어요." : "아직 곡이 없어요. [새 곡]이나 [PPT 가져오기]로 넣어 주세요." }));
+      found.forEach(function (s) {
+        var c = el("input", { type: "checkbox" }); c.checked = SET.고른곡.indexOf(s.id) >= 0;
+        c.addEventListener("click", function (ev) { ev.stopPropagation(); var i = SET.고른곡.indexOf(s.id); if (c.checked && i < 0) SET.고른곡.push(s.id); if (!c.checked && i >= 0) SET.고른곡.splice(i, 1); lsSet("manna.songset.v1", SET); renderPick(); });
+        var row = el("div", { cls: "s-card song-row" + (cur && cur.id === s.id ? " on" : "") }, [c, el("span", { text: label(s) + (s.묶음 ? " · 찬송가" : "") })]);
+        row.addEventListener("click", function () { edit(s); });
+        list.appendChild(row);
+      });
+    }
+    function renderPick() {
+      pick.innerHTML = ""; SET.고른곡 = SET.고른곡.filter(byId);
+      if (!SET.고른곡.length) pick.appendChild(el("p", { cls: "mini", text: "여러 곡을 고르면 한 파일로 만들어요. 곡 사이에는 빈 화면이 한 장 들어가요." }));
+      SET.고른곡.forEach(function (id, i) {
+        var s = byId(id);
+        pick.appendChild(el("div", { cls: "s-card song-row" }, [el("span", { text: (i + 1) + ". " + label(s) }), el("span", { cls: "grow" }),
+          b("↑", function () { if (i) { SET.고른곡.splice(i - 1, 0, SET.고른곡.splice(i, 1)[0]); lsSet("manna.songset.v1", SET); renderPick(); } }),
+          b("↓", function () { if (i < SET.고른곡.length - 1) { SET.고른곡.splice(i + 1, 0, SET.고른곡.splice(i, 1)[0]); lsSet("manna.songset.v1", SET); renderPick(); } }),
+          b("빼기", function () { SET.고른곡.splice(i, 1); lsSet("manna.songset.v1", SET); renderPick(); renderList(); })]));
+      });
+    }
+    function showParts() {
+      var secs = Manna.parseLyrics(fL.value);
+      parts.textContent = secs.length ? "찾은 부분: " + secs.map(function (x) { return x.label; }).join(", ") : "";
+      var o = Manna.orderedSections(secs, fO.value); note.textContent = o.missing.length ? "순서에 없는 부분이 있어요: " + o.missing.join(", ") : "";
+      note.className = "mini" + (o.missing.length ? " warn" : "");
+    }
+    fL.addEventListener("input", showParts); fO.addEventListener("input", showParts);
+    function edit(s) {
+      cur = s; fT.value = s.title || ""; fN.value = (s.meta || {}).number || ""; fL.value = s.lyrics || ""; fO.value = s.order || "";
+      [fT, fN, fL].forEach(function (x) { x.readOnly = !!s.묶음; });
+      showParts(); renderList();
+      if ((s.meta || {}).images && s.meta.images.length) note.textContent = "악보 그림 " + s.meta.images.length + "장이 들어 있어요.";
+    }
+    function saveCur() {
+      if (!cur) { flash("[새 곡]을 누르거나 목록에서 곡을 골라 주세요."); return; }
+      if (cur.묶음) { cur.order = fO.value; flash("찬송가 자료의 곡은 부를 순서만 이번에 쓰고, 가사는 바꿀 수 없어요."); return; }
+      var s = MY.filter(function (x) { return x.id === cur.id; })[0] || cur;
+      s.title = fT.value.trim(); s.lyrics = fL.value; s.order = fO.value; s.meta = Object.assign({}, s.meta, { number: fN.value.trim() }); delete s.새곡;
+      if (MY.indexOf(s) < 0) MY.push(s); saveSongs(); cur = s; renderList(); flash("‘" + label(s) + "’을 저장했어요.");
+    }
+    function delCur() {
+      if (!cur || cur.묶음) return; if (!confirm("‘" + label(cur) + "’ 곡을 지울까요?")) return;
+      MY = MY.filter(function (x) { return x.id !== cur.id; }); saveSongs(); cur = null; fT.value = fN.value = fL.value = fO.value = ""; renderList(); renderPick();
+    }
+    fileIn.addEventListener("change", function () {
+      var fs = Array.prototype.slice.call(fileIn.files || []); fileIn.value = ""; if (!fs.length) return;
+      var bad = [];
+      fs.reduce(function (p, f) {
+        return p.then(function () {
+          if (!/\.pptx$/i.test(f.name)) { bad.push(f.name + ": PowerPoint에서 .pptx로 다시 저장해 주세요."); return; }
+          return f.arrayBuffer().then(function (ab) { return Manna.importSongPptx(ab, f.name); }).then(function (song) {
+            song.id = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); MY.push(song);
+          }).catch(function () { bad.push(f.name + ": 열지 못했어요."); });
+        });
+      }, Promise.resolve()).then(function () {
+        saveSongs(); renderList();
+        flash((fs.length - bad.length) + "곡을 가져왔어요." + (bad.length ? " " + bad.join(" ") : ""));
+      });
+    });
+    q.addEventListener("input", renderList);
+    window.MannaTabs.song = function () { renderList(); renderPick(); };
+    renderList(); renderPick();
+  }
+
+  window.MannaTabs = window.MannaTabs || {};
+  window.MannaExtra = (window.MannaExtra || []).concat([
+    { key: "찬양", get: function () { return { 곡: MY, 설정: SET }; }, set: function (d) { if (d.곡) { MY = d.곡; saveSongs(); } if (d.설정) { SET = d.설정; lsSet("manna.songset.v1", SET); } } }]);
+  document.addEventListener("DOMContentLoaded", function () {
+    loadSongs().then(function () { buildSongs(); var t = document.querySelector("#tabs .tab.on"); if (t && window.MannaTabs[t.getAttribute("data-tab")]) window.MannaTabs[t.getAttribute("data-tab")](); });
+  });
+})();
+
+</script>
+<script>
+/* 가운데 경계 끌어서 왼쪽·오른쪽 너비 바꾸기. 정한 너비는 이 PC 크롬에 기억해요. 두 번 누르면 처음 너비로. */
+(function () {
+  var MIN = 260;
+  function load(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+  function store(key, v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); } catch (e) { } }
+  function setGrow(panes, grows) {
+    panes.forEach(function (p, i) { p.style.flex = grows[i].toFixed(4) + " 1 0px"; p.style.width = "auto"; p.style.minWidth = MIN + "px"; p.style.maxWidth = "none"; });
+  }
+  function clear(panes) { panes.forEach(function (p) { p.style.flex = p.style.width = p.style.minWidth = p.style.maxWidth = ""; }); }
+  /* box 안의 panes 사이마다 손잡이를 넣어요. key: 기억할 이름 */
+  function attach(box, panes, key) {
+    if (!box || !panes || panes.length < 2) return;
+    Array.prototype.forEach.call(box.querySelectorAll(":scope > .splitter"), function (s) { s.remove(); });
+    var saved = load(key);
+    if (Array.isArray(saved) && saved.length === panes.length && saved.every(function (x) { return x > 0; })) setGrow(panes, saved);
+    panes.slice(0, -1).forEach(function (pane, i) {
+      var h = document.createElement("div");
+      h.className = "splitter"; h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
+      h.title = "끌어서 왼쪽·오른쪽 너비를 바꿔요 · 두 번 누르면 처음대로";
+      pane.parentNode.insertBefore(h, pane.nextSibling);
+      h.addEventListener("pointerdown", function (ev) {
+        if (ev.button !== 0) return;
+        ev.preventDefault();
+        var w = panes.map(function (p) { return p.getBoundingClientRect().width; });
+        var x0 = ev.clientX, pair = w[i] + w[i + 1];
+        h.classList.add("on"); document.body.classList.add("splitting");
+        try { h.setPointerCapture(ev.pointerId); } catch (e) { }
+        function move(e) {
+          var a = Math.max(MIN, Math.min(pair - MIN, w[i] + e.clientX - x0));
+          var g = w.slice(); g[i] = a; g[i + 1] = pair - a;
+          setGrow(panes, g);
+        }
+        function up() {
+          h.classList.remove("on"); document.body.classList.remove("splitting");
+          h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+          var g = panes.map(function (p) { return p.getBoundingClientRect().width; }), sum = g.reduce(function (s, x) { return s + x; }, 0) || 1;
+          store(key, g.map(function (x) { return +(x / sum * 100).toFixed(2); }));
+        }
+        h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+      });
+      h.addEventListener("dblclick", function () { clear(panes); store(key, null); });
+      h.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        var w = panes.map(function (p) { return p.getBoundingClientRect().width; }), pair = w[i] + w[i + 1], d = e.key === "ArrowLeft" ? -20 : 20;
+        w[i] = Math.max(MIN, Math.min(pair - MIN, w[i] + d)); w[i + 1] = pair - w[i];
+        setGrow(panes, w);
+        var sum = w.reduce(function (s, x) { return s + x; }, 0) || 1; store(key, w.map(function (x) { return +(x / sum * 100).toFixed(2); }));
+      });
+      h.tabIndex = 0;
+    });
+  }
+  window.MannaSplit = { attach: attach };
+  document.addEventListener("DOMContentLoaded", function () {
+    var m = document.querySelector(".main-split");
+    if (m) attach(m, [document.getElementById("form"), m.querySelector(".side")], "manna.split.jubo");
+  });
+})();
+
+</script>
+<script>
 /* 주보 만들기 – 입력 화면 */
 (function () {
   "use strict";
@@ -1193,7 +2860,68 @@ window.DESIGN_VERSION = 5;
       for (var j = 0; j < weeks; j++) { ad.shift(); ad.push(addDays(ad[ad.length - 1] || to, 7)); ae.shift(); ae.push(["", "", ""]); }
       formatHeads(ad, wm).forEach(function (h, i) { ae[i][0] = h; });
     }
+    delete d._형식적용;
     return d;
+  }
+
+  /* ───────── 주보 형식 (프리셋): 예배 순서·블록·배치를 이름 붙여 저장하고 골라 쓰기 ─────────
+     날짜·호수·교회 소식·봉헌·위원 명단은 그대로 두고, 주일예배·안쪽 가운데·오른쪽·추가 블록·배치만 바꿔요.
+     골라서 넣을 때만 바뀌어요(저절로 넣지 않음). */
+  var PRESET_KEY = "jubo.presets.v1", PRESET_PARTS = ["주일예배", "가운데", "오른쪽", "추가블록", "디자인"];
+  function presets() { try { return JSON.parse(localStorage.getItem(PRESET_KEY) || "{}"); } catch (e) { return {}; } }
+  function savePresets(p) { try { localStorage.setItem(PRESET_KEY, JSON.stringify(p)); } catch (e) { showBanner("형식을 저장하지 못했어요. 크롬 저장 공간을 확인해 주세요."); } }
+  function applyPreset(d, pr) {
+    PRESET_PARTS.forEach(function (k) { if (pr.내용 && pr.내용[k] !== undefined) d[k] = JSON.parse(JSON.stringify(pr.내용[k])); });
+    if (d.주일예배 && pr.내용 && pr.내용.주일예배) { d.주일예배.다음주 = d.주일예배.다음주 || ""; }
+  }
+  function presetFrom(d, name, week) {
+    var c = {}; PRESET_PARTS.forEach(function (k) { if (d[k] !== undefined) c[k] = JSON.parse(JSON.stringify(d[k])); });
+    if (c.주일예배) c.주일예배.다음주 = "";
+    return { id: "f" + Date.now().toString(36), 이름: name, 주차: week || 0, 내용: c };
+  }
+  function fillPresets() {
+    var sel = $("#preset"); if (!sel) return; var p = presets();
+    sel.innerHTML = ""; sel.appendChild(el("option", { value: "", text: "주보 형식…" }));
+    Object.keys(p).sort(function (a, b) { return (p[a].이름 > p[b].이름) ? 1 : -1; }).forEach(function (k) {
+      sel.appendChild(el("option", { value: k, text: p[k].이름 }));
+    });
+    sel.appendChild(el("option", { value: "__save", text: "＋ 지금 주보를 형식으로 저장…" }));
+    if (Object.keys(p).length) sel.appendChild(el("option", { value: "__manage", text: "형식 관리…" }));
+  }
+  function presetDialog(mode) {
+    var p = presets(), wrap = el("div", { cls: "modal" }), close = function () { wrap.remove(); fillPresets(); };
+    var box = el("div", { cls: "modal-box set-box" });
+    if (mode === "save") {
+      var nm = el("input", { cls: "in", placeholder: "예: B 형식 (둘째 주 찬양예배)" });
+      box.appendChild(el("b", { text: "지금 주보를 형식으로 저장" }));
+      box.appendChild(el("p", { cls: "mini", text: "주일예배 순서, 안쪽 가운데·오른쪽 칸, 추가 블록, 배치가 저장돼요. 날짜·교회 소식·봉헌·위원 명단은 저장하지 않아요." }));
+      box.appendChild(field("형식 이름", nm));
+      box.appendChild(el("div", { cls: "folder-btns" }, [btn("닫기", close, "sm"), btn("저장", function () {
+        var name = nm.value.trim(); if (!name) { nm.focus(); return; }
+        var pr = presetFrom(state, name, 0); p[pr.id] = pr; savePresets(p); close();
+        showBanner("형식 ‘" + name + "’을 저장했어요. 위쪽 ‘주보 형식…’에서 골라 넣을 수 있어요.");
+      }, "primary")]));
+    } else {
+      box.appendChild(el("b", { text: "주보 형식 관리" }));
+      box.appendChild(el("p", { cls: "mini", text: "형식은 위쪽 ‘주보 형식…’에서 골랐을 때만 주보에 들어가요." }));
+      Object.keys(p).forEach(function (k) {
+        box.appendChild(el("div", { cls: "folder-row" }, [el("span", { cls: "fr-name", text: p[k].이름 }),
+          btn("지금 주보로 덮기", function () { p[k] = Object.assign(presetFrom(state, p[k].이름, 0), { id: k }); savePresets(p); showBanner("‘" + p[k].이름 + "’ 형식을 지금 주보 모양으로 바꿨어요."); }, "sm"),
+          btn("지우기", function () { if (!confirm("‘" + p[k].이름 + "’ 형식을 지울까요?")) return; delete p[k]; savePresets(p); close(); presetDialog("manage"); }, "sm")]));
+      });
+      box.appendChild(el("div", { cls: "folder-btns" }, [el("span"), btn("닫기", close, "sm")]));
+    }
+    wrap.appendChild(box); wrap.addEventListener("click", function (ev) { if (ev.target === wrap) close(); });
+    document.body.appendChild(wrap);
+  }
+  function onPresetPick(e) {
+    var v = e.target.value; e.target.value = ""; if (!v) return;
+    if (v === "__save") return presetDialog("save");
+    if (v === "__manage") return presetDialog("manage");
+    var pr = presets()[v]; if (!pr) return;
+    if (!confirm("‘" + pr.이름 + "’ 형식을 지금 주보에 넣을까요?\n주일예배 순서·안쪽 칸·블록·배치가 바뀌고, 날짜·교회 소식·명단은 그대로예요.")) return;
+    archive(state); applyPreset(state, pr); save(); rebuildForm(); schedule(); fillHistory();
+    showBanner("‘" + pr.이름 + "’ 형식을 넣었어요. 바꾸기 전 주보는 ‘지난 주보’에 남아 있어요.");
   }
 
   /* ───────── 저장 ───────── */
@@ -1578,7 +3306,7 @@ window.DESIGN_VERSION = 5;
       drag.nv = nv; applyTf(drag.e, nv);
       if (drag.kind === "size") $("#dz-size-lab").textContent = Math.round(nv.s * 100) + "%";
     });
-    function end() { if (!drag) return; var d = drag; drag = null; if (d.nv) { dset(d.k, d.nv); save(); renderPreview(); } }
+    function end() { if (!drag) return; var d = drag; drag = null; if (d.nv) { dset(d.k, d.nv); save(); renderPreview(); syncZones(); } }
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     if ($("#dz-size")) $("#dz-size").addEventListener("input", function () {
       if (!design.sel) return; var v = dget(design.sel);
@@ -1785,7 +3513,7 @@ window.DESIGN_VERSION = 5;
   function kvGet(k) { return db().then(function (d) { return new Promise(function (ok) { var r = d.transaction("p").objectStore("p").get(k); r.onsuccess = function () { ok(r.result || null); }; r.onerror = function () { ok(null); }; }); }).catch(function () { return null; }); }
   function kvPut(k, v) { return db().then(function (d) { return new Promise(function (ok) { var t = d.transaction("p", "readwrite"); t.objectStore("p").put(v, k); t.oncomplete = ok; t.onerror = ok; }); }).catch(function () { }); }
   function loadSaveDir() { return saveDir ? Promise.resolve(saveDir) : kvGet("__savedir").then(function (h) { saveDir = h; showFolder(); return h; }); }
-  function showFolder() { var b = $("#save-folder"); if (!b) return; b.hidden = !saveDir; if (saveDir) b.textContent = "저장 폴더: " + saveDir.name; }
+  function showFolder() { }
   function pickDir() {
     return window.showDirectoryPicker({ id: "jubo", mode: "readwrite", startIn: "documents" }).then(function (h) { saveDir = h; kvPut("__savedir", h); showFolder(); return h; });
   }
@@ -1847,6 +3575,62 @@ window.DESIGN_VERSION = 5;
   }
   // 예전 단추 이름과 맞추려고 남겨 둠
   function savePDF() { saveAll(false); }
+  /* 저장 폴더 보기: 브라우저는 보안 때문에 윈도 탐색기를 직접 못 열어서, 그 폴더의 파일을 앱 안에 보여 주고 바로 열어요 */
+  function openFolderList() {
+    loadSaveDir().then(function (dir) {
+      if (!dir) return saveAll(true);
+      var o = { mode: "readwrite" };
+      return (dir.queryPermission ? dir.queryPermission(o) : Promise.resolve("granted")).then(function (st) { return st === "granted" ? st : dir.requestPermission(o); }).then(function (st) {
+        if (st !== "granted") { showBanner("폴더를 볼 수 있게 허용해 주세요."); return; }
+        var files = [], it = dir.values ? dir.values() : null;
+        function next() {
+          if (!it) return Promise.resolve();
+          return it.next().then(function (r) { if (r.done) return; if (r.value.kind === "file" && /\.(pdf|pptx|json)$/i.test(r.value.name)) files.push(r.value); return next(); });
+        }
+        return next().then(function () { return Promise.all(files.map(function (h) { return h.getFile().then(function (f) { return { h: h, f: f }; }); })); }).then(function (list) {
+          list.sort(function (a, b) { return b.f.lastModified - a.f.lastModified; });
+          var wrap = el("div", { cls: "modal" }), close = function () { wrap.remove(); };
+          var rows = el("div", { cls: "folder-list" });
+          if (!list.length) rows.appendChild(el("p", { cls: "mini", text: "아직 저장한 파일이 없어요." }));
+          list.forEach(function (x) {
+            var kind = /\.pdf$/i.test(x.f.name) ? "주보 PDF" : /\.pptx$/i.test(x.f.name) ? "PPT" : "백업";
+            var d = new Date(x.f.lastModified), when = (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+            rows.appendChild(el("div", { cls: "folder-row" }, [
+              el("span", { cls: "fr-name", text: x.f.name }), el("span", { cls: "mini", text: kind + " · " + when }),
+              btn(/\.pdf$/i.test(x.f.name) ? "열기" : "받기", function () {
+                if (/\.pdf$/i.test(x.f.name)) { var u = URL.createObjectURL(new Blob([x.f], { type: "application/pdf" })); window.open(u, "_blank"); }
+                else downloadBlob(x.f, x.f.name);
+              }, "sm")]));
+          });
+          wrap.appendChild(el("div", { cls: "modal-box" }, [
+            el("b", { text: "저장 폴더: " + dir.name }),
+            el("p", { cls: "mini", text: "브라우저는 보안 때문에 윈도 탐색기를 직접 열 수 없어서, 이 폴더에 저장된 파일을 여기 보여 드려요. PDF는 [열기]로 바로 보고, PPT는 [받기]로 다시 받아 열어요." }),
+            rows,
+            el("div", { cls: "folder-btns" }, [btn("다른 폴더로 바꾸기", function () { close(); saveAll(true); }), btn("닫기", close, "sm")])
+          ]));
+          wrap.addEventListener("click", function (ev) { if (ev.target === wrap) close(); });
+          document.body.appendChild(wrap);
+        });
+      });
+    }).catch(function () { showBanner("저장 폴더를 열지 못했어요."); });
+  }
+  // 만나 탭들이 같이 쓰는 것: 주일 날짜, 알림 줄, 파일 저장(고른 폴더 또는 다운로드)
+  window.JuboKV = { get: kvGet, put: kvPut };
+  window.JuboOpenFolder = function () { openFolderList(); };
+  window.JuboPickFolder = function () { return getDir(true).then(function (h) { return h; }).catch(function () { return null; }); };
+  window.JuboFolderName = function () { return saveDir ? saveDir.name : ""; };
+  window.JuboState = function () { return state; };
+  window.JuboDate = function () { return state && state.표지 && state.표지.날짜; };
+  window.JuboBanner = function (t) { showBanner(t); };
+  window.JuboSaveBlob = function (blob, name) {
+    return loadSaveDir().then(function (h) {
+      if (!h || !h.queryPermission) return h;
+      return h.queryPermission({ mode: "readwrite" }).then(function (st) { return st === "granted" ? h : h.requestPermission({ mode: "readwrite" }).then(function (s2) { return s2 === "granted" ? h : null; }); }).catch(function () { return null; });
+    }).then(function (dir) {
+      if (dir) return writeFile(dir, name, blob).then(function () { return "‘" + dir.name + "’ 폴더에"; }, function () { downloadBlob(blob, name); return "다운로드 폴더에"; });
+      downloadBlob(blob, name); return "다운로드 폴더에";
+    });
+  };
   window.JuboPDF = { makePDF: makePDF, pageXHTML: pageXHTML, allCSS: allCSS };
 
   /* ───────── 인쇄 ───────── */
@@ -1936,6 +3720,15 @@ window.DESIGN_VERSION = 5;
     return svg;
   }
   var SECTIONS = [];
+  /* 디자인 고치기로 칸을 옆 단으로 옮기면 입력 화면·칸 지도에서도 그 단에 보여요 (단 간격 94mm + 17.5mm) */
+  function zoneLoc(key, def) {
+    var v = (state.디자인 || {})[key]; if (!v || !v.x) return def;
+    var col = Math.max(1, Math.min(3, +def[2] + Math.round(v.x / 111.5)));
+    return def[0] + "-" + col;
+  }
+  function zoneSig() { return ["봉헌명단", "예배위원", "애찬위원", "섬기는분들", "소식", "헌금계좌", "약도", "주소연락처"].map(function (k) { return zoneLoc(k, "1-1"); }).join(","); }
+  var lastZoneSig = null;
+  function syncZones() { var z = zoneSig(); if (lastZoneSig !== null && z !== lastZoneSig) rebuildForm(); lastZoneSig = z; }
   function section(title, loc, build, open) {
     var body = el("div", { cls: "sec-body" });
     var d = el("details", { cls: "sec" }, [el("summary", {}, [el("span", { cls: "sec-t", text: title }), whereIcon(loc)]), body]);
@@ -2122,11 +3915,12 @@ window.DESIGN_VERSION = 5;
     var c = state.표지, n = state.나눔과_섬김, w = state.주일예배, info = state.교회정보;
 
     f.appendChild(el("p", { cls: "grp-title", text: "바깥 면 · 왼쪽 (나눔과 섬김)" }));
-    f.appendChild(section("봉헌 명단", "1-1", function (box, rd) {
+    f.appendChild(section("봉헌 명단", zoneLoc("봉헌명단", "1-1"), function (box, rd) {
+      box.appendChild(field("‘봉헌 명단’ 옆 작은 글", inp(n, "봉헌명단_설명", { ph: "예: 지난 주일 헌금계수" })));
       gridEditor(n.봉헌명단, 2, { head: ["구분", "이름 (두 칸 띄우면 한 덩어리로 묶여요)"], widths: ["90px"], multiCol: 1, ph: ["십일조", ""] })(box, rd);
-      box.appendChild(titleBox(["나눔과섬김", "봉헌명단"], [field("봉헌명단 옆 작은 글", inp(n, "봉헌명단_설명"))], null, [["나눔제목", "‘나눔과 섬김’ 제목"], ["봉헌명단", "봉헌 명단"]]));
+      box.appendChild(titleBox(["나눔과섬김", "봉헌명단"], null, null, [["나눔제목", "‘나눔과 섬김’ 제목"], ["봉헌명단", "봉헌 명단"]]));
     }, true));
-    f.appendChild(section("예배위원", "1-1", function (box, rd) {
+    f.appendChild(section("예배위원", zoneLoc("예배위원", "1-1"), function (box, rd) {
       var yw = n.예배위원, t = el("table", { cls: "ed" });
       var th0 = el("th", { text: "날짜" }); th0.style.width = "118px"; var hr = el("tr", {}, [th0]);
       yw.날짜.forEach(function (d, i) { hr.appendChild(el("th", {}, [inp(yw.날짜, i, { cls: "center" })])); });
@@ -2147,20 +3941,32 @@ window.DESIGN_VERSION = 5;
     }));
     f.appendChild(section("이 칸에 블록 더 넣기", "1-1", blocksEditor("1-1"), (state.추가블록 && state.추가블록["1-1"] || []).length > 0));
     f.appendChild(el("p", { cls: "grp-title", text: "바깥 면 · 가운데 (교회 소식)" }));
-    f.appendChild(section("교회 소식", "1-2", function (box, rd) {
+    f.appendChild(section("교회 소식", zoneLoc("소식", "1-2"), function (box, rd) {
       listEditor(state.교회소식, { numbered: true, addText: "소식 추가", rows: 2, ph: "줄을 바꾸려면 Enter" })(box, rd);
       box.appendChild(titleBox(["교회소식"], null, null, [["소식제목", "‘교회 소식’ 제목"], ["소식", "소식 목록"]]));
     }, true));
-    f.appendChild(section("교회 정보 (헌금계좌 · 오시는 길 · 주소 · 연락처)", "1-2", function (box) {
-      var T = state.제목들;
-      [["헌금계좌", "헌금계좌"], ["주소", "주소"], ["연락처", "연락처"]].forEach(function (x) {
-        box.appendChild(el("div", { cls: "lab-val" }, [inp(T, x[0], { cls: "lab-in", ph: Bulletin.TITLES[x[0]] }), inp(info, x[1])]));
-      });
-      box.appendChild(field("약도 제목", inp(T, "오시는길", { ph: Bulletin.TITLES.오시는길 })));
-      box.appendChild(mapPicker(info));
+    var T0 = state.제목들;
+    f.appendChild(section("헌금계좌", zoneLoc("헌금계좌", "1-2"), function (box) {
+      box.appendChild(el("div", { cls: "lab-val" }, [inp(T0, "헌금계좌", { cls: "lab-in", ph: Bulletin.TITLES.헌금계좌 }), inp(info, "헌금계좌")]));
       box.appendChild(el("p", { cls: "mini", text: "왼쪽 작은 칸이 주보에 보이는 이름, 오른쪽이 내용이에요." }));
-      box.appendChild(el("p", { cls: "mini b-h", text: "글자색" }));
-      box.appendChild(colorRow([["헌금계좌", "헌금계좌"], ["약도", "‘오시는 길’ 제목"], ["주소연락처", "주소·연락처"]]));
+      box.appendChild(el("p", { cls: "mini b-h", text: "글자색" })); box.appendChild(colorRow([["헌금계좌", "헌금계좌"]]));
+    }));
+    f.appendChild(section("오시는 길 (약도)", zoneLoc("약도", "1-2"), function (box) {
+      box.appendChild(field("약도 제목", inp(T0, "오시는길", { ph: Bulletin.TITLES.오시는길 })));
+      box.appendChild(mapPicker(info));
+      box.appendChild(el("p", { cls: "mini b-h", text: "글자색" })); box.appendChild(colorRow([["약도", "‘오시는 길’ 제목"]]));
+    }));
+    f.appendChild(section("주소 · 연락처", zoneLoc("주소연락처", "1-2"), function (box, rd) {
+      [["주소", "주소"], ["연락처", "연락처"]].forEach(function (x) {
+        box.appendChild(el("div", { cls: "lab-val" }, [inp(T0, x[0], { cls: "lab-in", ph: Bulletin.TITLES[x[0]] }), inp(info, x[1])]));
+      });
+      if (!Array.isArray(info.더줄)) info.더줄 = [];
+      info.더줄.forEach(function (r, i) {
+        box.appendChild(el("div", { cls: "lab-val lab-val3" }, [inp(r, 0, { cls: "lab-in", ph: "예: 홈페이지" }), inp(r, 1), el("button", { type: "button", cls: "b sm del", text: "지우기", on: { click: function () { info.더줄.splice(i, 1); changed(); rd(); } } })]));
+      });
+      box.appendChild(el("button", { type: "button", cls: "b sm add", text: "줄 추가", on: { click: function () { info.더줄.push(["", ""]); changed(); rd(); } } }));
+      box.appendChild(el("p", { cls: "mini", text: "왼쪽 작은 칸이 주보에 보이는 이름, 오른쪽이 내용이에요. 줄을 더하면 연락처 아래에 붙어요." }));
+      box.appendChild(el("p", { cls: "mini b-h", text: "글자색" })); box.appendChild(colorRow([["주소연락처", "주소·연락처"]]));
     }));
     f.appendChild(section("이 칸에 블록 더 넣기", "1-2", blocksEditor("1-2"), (state.추가블록 && state.추가블록["1-2"] || []).length > 0));
     f.appendChild(el("p", { cls: "grp-title", text: "바깥 면 · 오른쪽 (표지)" }));
@@ -2205,12 +4011,32 @@ window.DESIGN_VERSION = 5;
     f.appendChild(section("테마 (해마다 바꾸는 그림 · 색 · 글꼴)", false, themeEditor));
     $("#topdate").textContent = Bulletin.koDate(c.날짜) + " · 제" + c.권 + "권 " + c.호 + "호";
     f.insertBefore(buildNav(), f.firstChild);
-    f.scrollTop = keepTop; markNav();
+    lastZoneSig = zoneSig(); applyNav(); f.scrollTop = keepTop; markNav();
   }
 
   /* ───────── 왼쪽 위 칸 지도: 누르면 그 입력 칸으로 ───────── */
   function shortName(t) { if (t.indexOf("블록 더 넣기") >= 0) return "+ 블록"; return t.replace(/\s*\(.*\)\s*/g, "").replace("안쪽 면 ", "").trim(); }
+  /* 칸 지도에서 고른 칸의 입력만 보여요. 고른 칸은 기억해요. */
+  var NAVCOL = (function () { try { return localStorage.getItem("jubo.navcol") || "1-1"; } catch (e) { return "1-1"; } })();
+  function colOf(x) { return x.loc || "other"; }
+  function applyNav() {
+    var f = $("#form"); if (!f) return;
+    var kids = Array.prototype.slice.call(f.children), pending = [];
+    kids.forEach(function (k) {
+      if (k.classList.contains("nav-map")) return;
+      if (k.classList.contains("grp-title")) { pending.push(k); return; }
+      var sec = SECTIONS.filter(function (x) { return x.el === k; })[0], col = sec ? colOf(sec) : "other";
+      pending.forEach(function (g) { g.setAttribute("data-col", col); g.hidden = col !== NAVCOL; }); pending = [];
+      k.hidden = col !== NAVCOL;
+    });
+    pending.forEach(function (g) { g.hidden = true; });
+    var nav = $("#form .nav-map"); if (!nav) return;
+    nav.querySelectorAll(".nm-col").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-loc") === NAVCOL); });
+    var o = nav.querySelector(".nm-others"); if (o) o.classList.toggle("on", NAVCOL === "other");
+  }
+  function pickCol(col) { NAVCOL = col; try { localStorage.setItem("jubo.navcol", col); } catch (e) { } applyNav(); var f = $("#form"); if (f) f.scrollTop = 0; markNav(); }
   function goSection(sec) {
+    if (colOf(sec) !== NAVCOL) pickCol(colOf(sec));
     var rare = sec.el.closest("details.grp"); if (rare) rare.open = true;
     sec.el.open = true;
     var f = $("#form"), nav = $("#form .nav-map");
@@ -2225,11 +4051,17 @@ window.DESIGN_VERSION = 5;
       var cols = el("div", { cls: "nm-cols" });
       for (var ci = 1; ci <= 3; ci++) {
         var loc = pg[1] + "-" + ci, secs = SECTIONS.filter(function (x) { return x.loc === loc; });
-        var col = el("div", { cls: "nm-col", "data-loc": loc });
+        var col = el("div", { cls: "nm-col", "data-loc": loc, title: "이 칸 입력만 보기" });
+        (function (l) { col.addEventListener("click", function (ev) { if (ev.target === ev.currentTarget) pickCol(l); }); })(loc);
         secs.forEach(function (x) {
           var b = el("button", { type: "button", cls: "nm-chip", text: shortName(x.title) });
           b.addEventListener("click", function () { goSection(x); });
           x.chip = b; col.appendChild(b);
+          if (loc === "2-2" || loc === "2-3") {   // 가운데·오른쪽 칸은 칸 전체가 블록이라, 블록 넣기 단추가 그 칸 맨 위에 있어요
+            var ab = el("button", { type: "button", cls: "nm-chip", text: "+ 블록" });
+            ab.addEventListener("click", function () { goSection(x); var a = x.el.querySelector(".adds-top"); if (a) { a.classList.add("flash"); setTimeout(function () { a.classList.remove("flash"); }, 900); } });
+            col.appendChild(ab);
+          }
         });
         cols.appendChild(col);
       }
@@ -2237,7 +4069,7 @@ window.DESIGN_VERSION = 5;
     });
     var others = SECTIONS.filter(function (x) { return !x.loc; });
     if (others.length) {
-      var o = el("div", { cls: "nm-others" });
+      var o = el("div", { cls: "nm-others" }); o.addEventListener("click", function (ev) { if (ev.target === o) pickCol("other"); });
       others.forEach(function (x) { var b = el("button", { type: "button", cls: "nm-chip", text: shortName(x.title) }); b.addEventListener("click", function () { goSection(x); }); x.chip = b; o.appendChild(b); });
       nav.appendChild(o);
     }
@@ -2252,7 +4084,6 @@ window.DESIGN_VERSION = 5;
     });
     if (!cur) cur = SECTIONS.filter(function (x) { return x.el.offsetParent; })[0];
     SECTIONS.forEach(function (x) { if (x.chip) x.chip.classList.toggle("on", x === cur); });
-    nav.querySelectorAll(".nm-col").forEach(function (c) { c.classList.toggle("on", !!cur && c.getAttribute("data-loc") === cur.loc); });
   }
 
   /* ───────── 파일 · 지난 주보 ───────── */
@@ -2269,12 +4100,12 @@ window.DESIGN_VERSION = 5;
   }
   // 전체 백업: 지금 주보 + 지난 주보 전부 + 사진 전부를 파일 하나로
   function backupBlob() {
-    var h = history(), all = [state].concat(Object.keys(h).map(function (k) { return h[k]; })), ids = [];
+    var h = history(), pz = presets(), all = [state].concat(Object.keys(h).map(function (k) { return h[k]; }), Object.keys(pz).map(function (k) { return Object.assign({ 표지: {} }, pz[k].내용); })), ids = [];
     all.forEach(function (d) { photoIds(d).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
     var tl = themes(); Object.keys(tl).forEach(function (k) { themeBlobIds(tl[k]).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
     return Promise.all(ids.map(function (id) { return getBlob(id).then(function (b) { return b ? blobToDataURL(b).then(function (u) { return [id, u]; }) : null; }); })).then(function (pairs) {
       var files = {}; pairs.forEach(function (p) { if (p) files[p[0]] = p[1]; });
-      var out = { _백업: 1, _약도svg: (!(state.교회정보 && state.교회정보.약도) && window.MAP_SVG) ? window.MAP_SVG : undefined, 만든날: iso(new Date()), 지금: state, 지난주보: h, _사진파일: files, 테마들: (function () { var c = {}, tl4 = themes(); Object.keys(tl4).forEach(function (k) { if (!tl4[k].기본) c[k] = tl4[k]; }); return c; })() };
+      var out = { _백업: 1, 형식들: presets(), 만나: window.MannaApp ? window.MannaApp.exportData() : undefined, _약도svg: (!(state.교회정보 && state.교회정보.약도) && window.MAP_SVG) ? window.MAP_SVG : undefined, 만든날: iso(new Date()), 지금: state, 지난주보: h, _사진파일: files, 테마들: (function () { var c = {}, tl4 = themes(); Object.keys(tl4).forEach(function (k) { if (!tl4[k].기본) c[k] = tl4[k]; }); return c; })() };
       return new Blob([JSON.stringify(out)], { type: "application/json" });
     });
   }
@@ -2282,10 +4113,14 @@ window.DESIGN_VERSION = 5;
     var r = new FileReader();
     r.onload = function () {
       try { var d = JSON.parse(r.result);
+        if (window.MannaApp && window.MannaApp.takeData(d, file.name)) return;
+        if (d._교회배경 && d.그림) { showBanner("이제 PPT 디자인은 교회 PPT 템플릿(.pptx)을 써요. 설교 PPT 탭 [디자인]에서 골라 주세요."); return; }
         if (d._백업 && d.지금 && d.지금.표지) {
+          if (d.만나 && window.MannaApp) window.MannaApp.importData(d.만나);
           var bf = d._사진파일 || {}; Object.keys(bf).forEach(function (id) { var bl = dataURLToBlob(bf[id]); if (bl) putBlob(id, bl); });
           var h = history(); Object.keys(d.지난주보 || {}).forEach(function (k) { if (!h[k]) h[k] = d.지난주보[k]; });
           try { localStorage.setItem(HIST, JSON.stringify(h)); } catch (e2) { }
+          if (d.형식들) { var pp = presets(); Object.keys(d.형식들).forEach(function (k) { if (!pp[k]) pp[k] = d.형식들[k]; }); savePresets(pp); fillPresets(); }
           var tl2 = themes(); Object.keys(d.테마들 || {}).forEach(function (k) { if (!tl2[k]) tl2[k] = d.테마들[k]; }); saveThemes(tl2); applyTheme();
           archive(state); state = fillDefaults(d.지금);
           if (d._약도svg && !window.MAP_SVG && !(state.교회정보 && state.교회정보.약도)) {   // 예전 파일의 기본 약도를 웹에서도 쓰게
@@ -2343,14 +4178,15 @@ window.DESIGN_VERSION = 5;
     $("#save-all").addEventListener("click", function () { saveAll(false); });
     $("#load-all").addEventListener("click", loadFromFile);
     if ($("#save-ppt")) $("#save-ppt").addEventListener("click", savePPT);
-    $("#save-folder").addEventListener("click", function () { saveAll(true); });
-    document.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === "s" || ev.key === "S")) { ev.preventDefault(); saveAll(false); } });
+
+    document.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === "s" || ev.key === "S")) { var sv = $("#sermon-view"); if (sv && !sv.hidden) return; ev.preventDefault(); saveAll(false); } });
     loadSaveDir();
     if ($("#backup")) $("#backup").addEventListener("click", function () { saveAll(false); });
     $("#help").addEventListener("click", function () { $("#help-box").hidden = false; });
     $("#help-close").addEventListener("click", function () { $("#help-box").hidden = true; });
     $("#open-file").addEventListener("change", function (e) { if (e.target.files[0]) openFile(e.target.files[0]); e.target.value = ""; });
     $("#next-week").addEventListener("click", nextWeek);
+    if ($("#preset")) { $("#preset").addEventListener("change", onPresetPick); fillPresets(); }
     $("#hist").addEventListener("change", function (e) {
       var h = history(), k = e.target.value; if (!k) return;
       if (confirm(Bulletin.koDate(k) + " 주보를 열까요? 지금 내용은 지난 주보에 보관돼요.")) { archive(state); state = fillDefaults(JSON.parse(JSON.stringify(h[k]))); save(); rebuildForm(); schedule(); fillHistory(); loadPhotos(state).then(rebuildForm); applyTheme(); }
@@ -2408,17 +4244,23 @@ window.DESIGN_VERSION = 5;
   <header class="top">
     <div class="brand"><b>만나 · 주보 만들기</b><span id="topdate"></span></div>
     <div class="actions">
-      <button type="button" class="b" id="next-week" title="이번 주보를 보관하고 한 주 뒤 주보를 만들어요">다음 주 주보로 넘기기</button>
-      <select id="hist" class="b"></select>
+      <button type="button" class="b jubo-only" id="next-week" title="이번 주보를 보관하고 한 주 뒤 주보를 만들어요">다음 주 주보로 넘기기</button>
+      <select id="hist" class="b jubo-only"></select>
+      <select id="preset" class="b jubo-only" title="예배 순서·블록·배치를 형식으로 저장하고 골라 써요"></select>
       <button type="button" class="b primary" id="save-all" title="이번 주 내용을 저장하고, 고른 폴더에 완성본 PDF와 백업 파일을 저장해요 (Ctrl+S)">저장</button>
       <button type="button" class="b" id="load-all" title="저장해 둔 백업 파일(주보_백업.json)을 불러와요">불러오기</button>
-      <button type="button" class="b" id="save-ppt" title="원할 때만: 이번 주 주보를 PPT 파일로 저장해요">PPT로 저장</button>
+      <button type="button" class="b jubo-only" id="save-ppt" title="원할 때만: 이번 주 주보를 PPT 파일로 저장해요">PPT로 저장</button>
       <input type="file" id="open-file" accept=".json,application/json" hidden>
-      <button type="button" class="b sm" id="save-folder" hidden title="저장할 폴더를 바꿔요"></button>
+      <button type="button" class="b gear" id="settings" title="설정: 저장 폴더·교회 배경·성경 자료·글꼴">⚙</button>
       <button type="button" class="b" id="install-app" hidden title="바탕화면·시작 메뉴에 주보 만들기 아이콘을 만들어요">앱으로 설치</button>
       <button type="button" class="b" id="help">도움말</button>
     </div>
   </header>
+  <nav id="tabs" class="tabs">
+    <button type="button" class="tab on" data-tab="jubo">주보</button>
+    <button type="button" class="tab" data-tab="sermon">설교 PPT</button>
+    <button type="button" class="tab" data-tab="song">찬양 PPT <small>(개발 중)</small></button>
+  </nav>
   <div id="banner" class="banner"><span></span><button type="button" class="b sm">닫기</button></div>
   <main class="main-split">
     <section id="form" class="form"></section>
@@ -2456,6 +4298,8 @@ window.DESIGN_VERSION = 5;
       <div id="preview" class="preview"></div>
     </section>
   </main>
+  <section id="sermon-view" class="sermon" hidden></section>
+  <section id="song-view" class="sermon songs" hidden></section>
 </div>
 <div id="help-box" class="help-box" hidden>
   <div class="help-in">
@@ -2483,11 +4327,29 @@ window.DESIGN_VERSION = 5;
 <ul>
 <li>쓰는 내용은 이 PC의 브라우저 안에 저절로 저장돼요.</li>
 <li>오른쪽 위 [저장](또는 Ctrl+S)을 누르면, 처음 한 번 고른 폴더에 두 파일이 저장돼요. 완성본 PDF ‘주보_날짜.pdf’와 백업 ‘주보_백업.json’이에요.</li>
-<li>처음 누를 때만 저장할 폴더를 골라요. 브라우저가 폴더 사용을 다시 물으면 ‘허용’을 한 번 눌러요. 폴더를 바꾸려면 [저장] 옆 ‘저장 폴더’ 단추를 눌러요.</li>
+<li>처음 누를 때만 저장할 폴더를 골라요. 브라우저가 폴더 사용을 다시 물으면 ‘허용’을 한 번 눌러요. ⚙ 설정의 [폴더 안 파일 보기]를 누르면 그 폴더에 저장된 PDF·PPT·백업이 보이고, PDF는 바로 열어 볼 수 있어요. 브라우저는 보안 때문에 윈도 탐색기를 직접 열 수 없어요. 폴더를 바꾸려면 그 창의 [다른 폴더로 바꾸기]를 눌러요.</li>
 <li>같은 주에 다시 저장하면 그 주 PDF와 백업 파일만 새것으로 바뀌어요. 다른 주 PDF는 그대로 남고, 백업 파일 안에 지난 주보가 모두 들어 있어요.</li>
 <li>폴더 고르기가 안 되는 브라우저에서는 다운로드 폴더에 저장돼요.</li>
 <li>[불러오기]: 다른 PC나 다른 브라우저에서 ‘주보_백업.json’을 골라 이어서 써요.</li>
 <li>브라우저의 ‘인터넷 사용 기록 삭제’에서 쿠키·사이트 데이터를 지우면 브라우저 안 내용이 지워지니, [저장]을 해 두면 안전해요.</li>
+</ul>
+<h3>주보 형식</h3>
+<ul>
+<li>위쪽 ‘주보 형식…’에서 [지금 주보를 형식으로 저장]을 고르고 이름(예: B 형식)을 붙여요. 주일예배 순서, 안쪽 칸, 블록, 배치가 저장돼요.</li>
+<li>다음에 같은 목록에서 그 이름을 고르면 지금 주보에 들어가요. 날짜·교회 소식·봉헌·위원 명단은 그대로이고, 바꾸기 전 주보는 ‘지난 주보’에 남아요.</li>
+</ul>
+<h3>⚙ 설정</h3>
+<ul>
+<li>오른쪽 위 톱니바퀴(⚙)에서 한 번 정하는 것을 모두 해요: 저장 폴더 고르기·바꾸기·폴더 안 파일 보기, 교회 PPT 배경 넣기, 성경·교독문 자료 넣기, PPT 글꼴 받기.</li>
+<li>성경·교독문·교회 배경은 이 PC 크롬 안에만 들어가고 인터넷 주소에는 올라가지 않아요.</li>
+</ul>
+<h3>설교 PPT (만나)</h3>
+<ul>
+<li>위쪽 [설교 PPT] 탭에서 설교 제목과 원고를 써요. 화면에 띄울 문장은 [대괄호]로 감싸요. 대괄호 밖 원고는 문단마다 빈 화면 한 장이에요.</li>
+<li>[16. …]처럼 절 번호가 있으면 성경 본문, [인도자: … 회중: …]이면 교독문, [ ]는 빈 화면이에요. 그 위 줄에 ‘요한복음 3:16’이나 ‘교독 12번’을 쓰면 화면 아래 작은 글씨(제목)가 돼요.</li>
+<li>오른쪽에서 디자인을 골라요. ‘오늘 절기에 맞게’는 이번 주일 날짜를 보고 절기 배경을 골라요. 교회 PPT 배경이 있으면 ‘교회 템플릿’도 보여요.</li>
+<li>[설교 PPT 만들기]를 누르면 저장 폴더(없으면 다운로드 폴더)에 ‘설교_제목_날짜.pptx’로 저장돼요. 예배 전 PowerPoint에서 줄바꿈과 글자 크기를 한 번 봐 주세요.</li>
+<li>쓰는 원고는 그 PC 크롬 안에 저절로 저장되고, [저장]하면 백업 파일에도 같이 들어가요. ⚙ 설정에서 성경·교독문 자료를 넣으면 ‘/요3:16-17’이나 ‘/12번’을 쓰고 Enter를 눌러 본문을 넣을 수 있어요. 자료가 없으면 본문을 붙여 넣어 써요.</li>
 </ul>
 <h3>PPT로 저장 (원할 때만)</h3>
 <ul>
