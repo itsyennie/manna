@@ -500,6 +500,8 @@ body.splitting, body.splitting * { cursor: col-resize !important; user-select: n
 .sermon-print h1 { font-size: 14pt; margin: 0 0 6mm; }
 .sermon-print p { margin: 0; line-height: 160%; white-space: pre-wrap; word-break: keep-all; }
 .sermon-print mark { color: inherit; }
+/* 디자인 고치기: 끄는 칸이 다른 쪽으로 넘어가도 보이게 */
+body.dz-dragging #preview .pv-sheet, body.dz-dragging #preview .page { overflow: visible; }
 
 </style>
 <style id="page-size">@page { size: 297mm 210mm; margin: 0; }</style>
@@ -853,7 +855,16 @@ window.DESIGN_VERSION = 5;
       var st = [t2, c2 ? "--tc:" + c2 : ""].filter(Boolean).join(";");
       return ' data-k="' + esc(k) + '"' + (c2 ? " data-tc" : "") + (st ? ' style="' + st + '"' : "");
     }
-    function Z(k, inner, v, col) { return inner ? '<div class="dz"' + za(k, v, undefined, col) + ">" + inner + "</div>" : ""; }
+    // 다른 쪽(1쪽↔2쪽)으로 옮긴 칸: 디자인 값의 z("2-2" 같은 쪽-단)에 그 단 맨 끝에 그려요. 옮김(x,y)은 거기서부터 재요.
+    var MOVED = {};
+    function Z(k, inner, v, col) {
+      if (!inner) return "";
+      var html = '<div class="dz"' + za(k, v, undefined, col) + ">" + inner + "</div>";
+      var dv = v === undefined || v === null ? DZ[k] : v;
+      if (dv && /^[12]-[123]$/.test(dv.z || "")) { (MOVED[dv.z] = MOVED[dv.z] || []).push(html); return ""; }
+      return html;
+    }
+    function ZEND(z) { return "\u0001" + z + "\u0001"; }
     var H2 = function (text, sm) { return '<h2 class="' + (sm ? "sm" : "") + '">' + hand(text, sm ? "t-sm" : "t-h2") + "</h2>"; };
 
     // 글 블록의 본문 (모양: 보통·가운데·상자·목록·명단)
@@ -931,14 +942,14 @@ window.DESIGN_VERSION = 5;
       '<p class="note">' + esc(n.애찬위원_안내) + "</p>");
     h += Z("섬기는분들", '<h3 class="rule-top">' + esc(t.섬기는분들) + " <small>" + esc(n.섬기는분들_설명) + '</small></h3><div class="serve">' +
       (n.섬기는분들 || []).map(function (l) { return "<p>" + pre(l) + "</p>"; }).join("") + "</div>");
-    h += extras("1-1") + "</div>";
+    h += extras("1-1") + ZEND("1-1") + "</div>";
 
     h += '<div class="col">' + Z("소식제목", H2(t.교회소식)) + Z("소식", '<ol class="news">' +
       (data.교회소식 || []).map(function (it, i) { return '<li><span class="num">' + (i < 9 ? "0" : "") + (i + 1) + "</span><div>" + kw(it) + "</div></li>"; }).join("") + "</ol>");
     h += Z("소식장식", deco(dc.교회소식아래)) || '<div class="deco-gap"></div>';
     h += Z("헌금계좌", '<p class="acct"><span class="lbl">' + esc(t.헌금계좌) + "</span>" + pre(info.헌금계좌) + "</p>");
     h += Z("약도", '<h3 class="map-h">' + esc(t.오시는길) + '</h3><div class="map art">' + mapInner(data, mode) + "</div>");
-    h += Z("주소연락처", '<p class="info"><span class="lbl">' + esc(t.주소) + "</span>" + esc(info.주소) + '</p><p class="info"><span class="lbl">' + esc(t.연락처) + "</span>" + esc(info.연락처) + "</p>" + (info.더줄 || []).filter(function (r) { return (r[0] || "").trim() || (r[1] || "").trim(); }).map(function (r) { return '<p class="info"><span class="lbl">' + esc(r[0]) + "</span>" + esc(r[1]) + "</p>"; }).join("")) + extras("1-2") + "</div>";
+    h += Z("주소연락처", '<p class="info"><span class="lbl">' + esc(t.주소) + "</span>" + esc(info.주소) + '</p><p class="info"><span class="lbl">' + esc(t.연락처) + "</span>" + esc(info.연락처) + "</p>" + (info.더줄 || []).filter(function (r) { return (r[0] || "").trim() || (r[1] || "").trim(); }).map(function (r) { return '<p class="info"><span class="lbl">' + esc(r[0]) + "</span>" + esc(r[1]) + "</p>"; }).join("")) + extras("1-2") + ZEND("1-2") + "</div>";
 
     h += '<div class="col cover">';
     if (dc.표지위) h += '<div class="clouds"' + za("구름") + '><img class="art" src="' + asset(dc.표지위) + '" alt=""></div>';
@@ -963,23 +974,24 @@ window.DESIGN_VERSION = 5;
     h += Z("표지그림", '<div class="art-wrap"><img class="art cover-art" src="' + asset("cover_tree") + '" alt=""></div>');
     h += Z("우리는", '<hr class="thin"><div class="we-h">' + hand(t.우리는, "t-we-h") + '</div><div class="we">' +
       (c.우리는 || []).map(function (x, i) { return "<div>" + hand((i + 1) + ". " + x, "t-we") + "</div>"; }).join("") + "</div>");
-    h += extras("1-3") + "</div></section>";
+    h += extras("1-3") + ZEND("1-3") + "</div></section>";
 
     /* ─── 안쪽 면 ─── */
     h += '<section class="page p2"><div class="col">' + Z("예배제목", H2(w.제목));
     h += Z("예배시간", '<p class="meta"><span>' + esc(w.시간) + "</span><span>인도  " + esc(w.인도) + "</span></p>");
     h += Z("예배순서", '<div class="panel olist main">' + orderRows(w.순서) + "</div>");
     h += Z("예배끝", '<p class="stand">' + esc(t.일어서서) + '</p><p class="next">' + pre(w.다음주) + "</p>");
-    h += Z("예배장식", deco(dc.주일예배아래, "after-main")) + extras("2-1") + "</div>";
+    h += Z("예배장식", deco(dc.주일예배아래, "after-main")) + extras("2-1") + ZEND("2-1") + "</div>";
     ["가운데", "오른쪽"].forEach(function (k, ci) {
       var list = data[k] || [];
       var titled = list.filter(function (b) { return b.종류 !== "장식선" && (b.종류 === "제목" || b.제목); }).length;
       h += '<div class="col blocks">' + list.map(function (b, bi) { return Z(k + "/" + bi, block(b, titled > 1), b.디자인 || null, b.글자색 || ""); }).join("");
+      h += ZEND(ci ? "2-3" : "2-2");
       if (ci === 1) h += deco(dc.안쪽오른쪽아래, "bottom", za("오른쪽아래장식"));
       h += "</div>";
     });
     h += "</section></div>";
-    return h;
+    return h.replace(/\u0001([12]-[123])\u0001/g, function (_, z) { return (MOVED[z] || []).join(""); });
   }
 
   var PARTS = { 호수: "호수·날짜 (접는 기준)", 나눔제목: "나눔과 섬김 제목", 봉헌명단: "봉헌명단", 예배위원: "예배위원 표", 애찬위원: "애찬위원 표", 섬기는분들: "섬기는 분들",
@@ -3302,8 +3314,10 @@ window.DESIGN_VERSION = 5;
     return (state.디자인 || {})[k] || {};
   }
   function dset(k, v) {
-    var clean = (Math.abs(v.x || 0) < 0.05 && Math.abs(v.y || 0) < 0.05 && Math.abs((v.s || 1) - 1) < 0.005);
+    var z = /^[12]-[123]$/.test(v.z || "") ? v.z : "";
+    var clean = !z && (Math.abs(v.x || 0) < 0.05 && Math.abs(v.y || 0) < 0.05 && Math.abs((v.s || 1) - 1) < 0.005);
     var nv = clean ? null : { x: Math.round((v.x || 0) * 10) / 10, y: Math.round((v.y || 0) * 10) / 10, s: Math.round((v.s || 1) * 1000) / 1000 };
+    if (nv && z) nv.z = z;
     var m = /^(가운데|오른쪽|1-1|1-2|1-3|2-1)\/(\d+)$/.exec(k);
     if (m) { var b = listFor(m[1])[+m[2]]; if (!b) return; if (nv) b.디자인 = nv; else delete b.디자인; }
     else { if (!state.디자인) state.디자인 = {}; if (nv) state.디자인[k] = nv; else delete state.디자인[k]; }
@@ -3383,6 +3397,8 @@ window.DESIGN_VERSION = 5;
         design.sel = t.getAttribute("data-k"); markDesign();
         if (locked(design.sel)) return;
         drag = { kind: "move", k: design.sel, x0: ev.clientX, y0: ev.clientY, v0: dget(design.sel), ppm: pxPerMm(t), e: t };
+        var sh0 = t.closest(".pv-sheet"); if (sh0) sh0.style.zIndex = "5";   // 끄는 동안 다른 쪽 위로 보이게
+        document.body.classList.add("dz-dragging");
       }
       ev.preventDefault(); try { box.setPointerCapture(ev.pointerId); } catch (e) { }
     });
@@ -3394,13 +3410,44 @@ window.DESIGN_VERSION = 5;
         var ax = design.axis || "free";
         if (ax === "free" && ev.shiftKey) ax = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";   // Shift 누른 채 끌면 한 방향으로만
         if (ax === "y") dx = 0; if (ax === "x") dy = 0;
-        nv = { x: (v.x || 0) + dx, y: (v.y || 0) + dy, s: v.s || 1 };
+        nv = { x: (v.x || 0) + dx, y: (v.y || 0) + dy, s: v.s || 1, z: v.z };
       }
-      else nv = { x: v.x || 0, y: v.y || 0, s: Math.max(0.3, Math.min(3, (v.s || 1) * (1 + 2 * (ev.clientX - drag.x0) / Math.max(20, drag.w)))) };
+      else nv = { x: v.x || 0, y: v.y || 0, z: v.z, s: Math.max(0.3, Math.min(3, (v.s || 1) * (1 + 2 * (ev.clientX - drag.x0) / Math.max(20, drag.w)))) };
       drag.nv = nv; applyTf(drag.e, nv);
       if (drag.kind === "size") $("#dz-size-lab").textContent = Math.round(nv.s * 100) + "%";
     });
-    function end() { if (!drag) return; var d = drag; drag = null; if (d.nv) { dset(d.k, d.nv); save(); renderPreview(); syncZones(); } }
+    function end() {
+      if (!drag) return; var d = drag; drag = null;
+      var sh = d.e.closest(".pv-sheet"); if (sh) sh.style.zIndex = ""; document.body.classList.remove("dz-dragging");
+      if (!d.nv) return;
+      if (d.kind === "move" && crossPage(d)) return;
+      dset(d.k, d.nv); fileDirty = true; save(); renderPreview(); syncZones();
+    }
+    /* 다른 쪽(1쪽↔2쪽)에 놓으면 그 쪽의 단으로 옮겨요. 놓은 자리에 그대로 보이게 옮김 값을 다시 맞춰요. */
+    function crossPage(d) {
+      var pages = Array.prototype.slice.call($("#preview").querySelectorAll(".page"));
+      var from = d.e.closest(".page"), r = unionRect(d.e), cx = (r.left + r.right) / 2, cy = r.top + Math.min(8, r.height / 2);
+      var to = null;
+      pages.forEach(function (p) { var q = p.getBoundingClientRect(); if (cx >= q.left && cx <= q.right && cy >= q.top && cy <= q.bottom) to = p; });
+      if (!to || to === from) return false;
+      var pi = pages.indexOf(to) + 1, q = to.getBoundingClientRect(), ppm = q.width / 335;
+      var want = { left: (r.left - q.left) / ppm, top: (r.top - q.top) / ppm };
+      var cols = Array.prototype.slice.call(to.querySelectorAll(":scope > .col")), ci = 1, best = 1e9;
+      cols.forEach(function (c, i) { var cr = c.getBoundingClientRect(), dd = cx < cr.left ? cr.left - cx : (cx > cr.right ? cx - cr.right : 0); if (dd < best) { best = dd; ci = i + 1; } });
+      var v = d.v0, nz = v.z ? "" : pi + "-" + ci;   // 원래 쪽으로 돌아오면 z를 지워요
+      dset(d.k, { x: 0, y: 0, s: d.nv.s || 1, z: nz }); renderPreview();
+      // 그림이 다 그려져야 자리가 정해져요
+      var imgs = Array.prototype.slice.call($("#preview").querySelectorAll("img"));
+      Promise.all(imgs.map(function (im) { return im.complete ? null : (im.decode ? im.decode().catch(function () { }) : null); })).then(function () {
+        var e2 = $("#preview").querySelector('[data-k="' + d.k.replace(/"/g, '\\"') + '"]');
+        if (e2) {
+          var p2 = e2.closest(".page"), q2 = p2.getBoundingClientRect(), pp2 = q2.width / 335, r2 = unionRect(e2);
+          dset(d.k, { x: want.left - (r2.left - q2.left) / pp2, y: want.top - (r2.top - q2.top) / pp2, s: d.nv.s || 1, z: nz });
+        }
+        design.sel = d.k; fileDirty = true; save(); renderPreview(); syncZones();
+      });
+      return true;
+    }
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     if ($("#dz-size")) $("#dz-size").addEventListener("input", function () {
       if (!design.sel) return; var v = dget(design.sel);
@@ -3838,7 +3885,9 @@ window.DESIGN_VERSION = 5;
   var SECTIONS = [];
   /* 디자인 고치기로 칸을 옆 단으로 옮기면 입력 화면·칸 지도에서도 그 단에 보여요 (단 간격 94mm + 17.5mm) */
   function zoneLoc(key, def) {
-    var v = (state.디자인 || {})[key]; if (!v || !v.x) return def;
+    var v = (state.디자인 || {})[key]; if (!v) return def;
+    if (/^[12]-[123]$/.test(v.z || "")) def = v.z;
+    if (!v.x) return def;
     var col = Math.max(1, Math.min(3, +def[2] + Math.round(v.x / 111.5)));
     return def[0] + "-" + col;
   }
